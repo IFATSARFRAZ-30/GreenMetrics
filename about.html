@@ -267,15 +267,12 @@ html body:not(.home) .ab-vision{background:var(--ink) !important;border-top:0 !i
 html body:not(.home) .ab-vision .box-title{font:600 13px 'IBM Plex Mono',monospace !important;letter-spacing:.14em;text-transform:uppercase;color:#8fd3ab !important;margin:0 0 20px !important}
 html body:not(.home) section .ab-quote{font:500 clamp(28px,3.4vw,46px)/1.2 'Fraunces',Georgia,serif !important;max-width:none !important;margin:0 !important;color:#fff !important;letter-spacing:-.01em}
 html body:not(.home) section .ab-vision-text p{font-size:20px !important;line-height:1.8 !important;color:#d8ecdf !important;max-width:none !important;margin:0 !important;border-left:3px solid var(--leaf);padding-left:26px}
-.ab-work-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.ab-work-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.ab-work-text{max-width:104ch}
+.ab-work-text a{color:var(--stamp)}
+.focus-link{display:inline-block;margin-top:14px;font:13px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--leaf);padding-bottom:2px}
+.focus-link:hover{color:var(--stamp);border-color:var(--stamp)}
 html body:not(.home) .ab-work-text p{font-size:19px !important;line-height:1.85 !important;max-width:none !important}
-.ab-glance{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--stamp);padding:26px 28px}
-.ab-glance h4{margin:0 0 14px;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--stamp)}
-.ab-glance dl{margin:0}
-.ab-glance dl>div{padding:13px 0;border-top:1px dotted var(--line)}
-.ab-glance dl>div:first-child{border-top:0;padding-top:0}
-.ab-glance dt{font:12.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px}
-.ab-glance dd{margin:0;font-size:18px;line-height:1.5;color:var(--ink)}
 html body:not(.home) .ab-focus{background:var(--mint)}
 html body:not(.home) .ab-focus .focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:none;border:0;margin-top:8px}
 html body:not(.home) .ab-focus .focus-item{background:var(--white);border:1px solid var(--line);padding:26px 24px}
@@ -558,10 +555,10 @@ html body.rd td textarea{min-height:64px}
     <div class="ab-vision-grid">
       <div>
         <h3 class="box-title">My vision for GreenMetrics</h3>
-        <p class="ab-quote">Sustainability reporting is becoming an accounting problem — standards, data, evidence, and disclosure, in that order.</p>
+        <p class="ab-quote">Sustainability reporting is an accounting discipline. It rests on standards, data, evidence and disclosure.</p>
       </div>
       <div class="ab-vision-text">
-        <p>I want GreenMetrics to be the place companies and audit firms in Pakistan go to when SECP's IFRS S1/S2 requirements stop being theoretical and start being due, and from there, to become a trusted partner for international buyers and firms who need that same rigor applied to their work in Pakistan and South Asia.</p>
+        <p>GreenMetrics exists to help companies, and audit and advisory firms, in Pakistan prepare sustainability information that can be measured, traced to its source and disclosed against a recognised standard. The work runs from a first carbon footprint, through disclosures prepared under IFRS S1/S2 or GRI, to the evidence and controls that external assurance requires. The same approach is available to international buyers and firms that need ESG data or regulatory research from Pakistan and South Asia.</p>
       </div>
     </div>
   </section>
@@ -570,44 +567,39 @@ html body.rd td textarea{min-height:64px}
     <h3 class="box-title">My work in ESG</h3>
     <div class="ab-work-grid">
       <div class="ab-work-text">
-        <p>I'm a Chartered Management Accountant (ACMA, APFA) based in Faisalabad, Pakistan. I built GreenMetrics to bring an accounting and assurance mindset — standards, evidence, disclosure — into sustainability reporting, rather than treating it as a communications exercise. My focus is IFRS S1/S2, GRI, TCFD, and SASB disclosures, assurance readiness under ISAE 3000/3410, and basic carbon accounting for companies that need a starting point before anything more complex.</p>
-        <p>GreenMetrics is a new practice. I'm building it in the open — the free tools, checklists, and guides on this site are the actual work, published as they're built, rather than promises about work done elsewhere.</p>
+        <p>I am a Chartered Management Accountant (ACMA, APFA) based in Faisalabad, Pakistan. I built GreenMetrics to bring an accounting and assurance approach to sustainability reporting, treating it as a matter of standards, evidence and disclosure rather than a communications exercise. My technical focus is IFRS S1/S2, GRI, TCFD and SASB disclosures, and assurance readiness against the evidence expectations of ISAE 3000 and ISAE 3410.</p>
+        <p>The services follow the order in which a reporting company usually meets these problems. They begin with measurement: a carbon footprint covering Scope 1 and 2 emissions, with an early Scope 3 estimate where data allows. They continue with reporting, where the requirements of a standard are mapped to the data a company holds and drafted into disclosures its team can approve. They then move to assurance readiness, where each reported figure is linked to a source, an owner and a document, so that an auditor can trace it. ESG compliance runs across all three and covers readiness assessments, supplier ESG data, and regulatory and sector research for Pakistan and South Asia.</p>
+        <p>GreenMetrics also supports audit and advisory firms whose clients are moving into sustainability reporting, and takes on project-based work, including one-off and ongoing subcontract engagements. It is a new practice, and I am building it in the open: the free <a href="tools-guides.html">tools, checklists and guides</a> on this site, including the IFRS S1/S2 QuickScan, are published as they are built.</p>
       </div>
-      <aside class="ab-glance">
-        <h4>At a glance</h4>
-        <dl>
-          <div><dt>Qualification</dt><dd>Chartered Management Accountant — ACMA, APFA</dd></div>
-          <div><dt>Practice</dt><dd>GreenMetrics — sustainability reporting &amp; assurance readiness</dd></div>
-          <div><dt>Disclosure frameworks</dt><dd>IFRS S1/S2 · GRI · TCFD · SASB</dd></div>
-          <div><dt>Assurance</dt><dd>ISAE 3000 / 3410 readiness</dd></div>
-          <div><dt>Carbon</dt><dd>Basic Scope 1/2 accounting, early Scope 3</dd></div>
-        </dl>
-      </aside>
     </div>
   </section>
 
   <section class="ab-focus">
-    <h3 class="box-title">Where I focus</h3>
+    <h3 class="box-title">My service areas</h3>
     <div class="focus-grid">
       <div class="focus-item">
         <div class="fnum">01</div>
-        <h4>IFRS S1 / S2</h4>
-        <p>General sustainability and climate disclosures, structured for SECP's direction in Pakistan.</p>
+        <h4>Carbon accounting</h4>
+        <p>Measuring Scope 1 and 2 emissions, with an early Scope 3 estimate where source data exists, so that a company has a figure it can defend.</p>
+        <a class="focus-link" href="services.html#carbon">View the service &rarr;</a>
       </div>
       <div class="focus-item">
         <div class="fnum">02</div>
-        <h4>GRI</h4>
-        <p>Materiality-first reporting for companies whose stakeholders expect the GRI standard.</p>
+        <h4>Reporting</h4>
+        <p>Mapping IFRS S1/S2 or GRI requirements to the data a company holds, and drafting disclosures for internal sign-off. Support is also available to audit and advisory firms.</p>
+        <a class="focus-link" href="services.html#reporting">View the service &rarr;</a>
       </div>
       <div class="focus-item">
         <div class="fnum">03</div>
         <h4>Assurance readiness</h4>
-        <p>Getting data and evidence into shape for ISAE 3000/3410 assurance, before the audit firm asks.</p>
+        <p>Building the evidence, data ownership and traceability that an ISAE 3000 or ISAE 3410 engagement relies on, before the auditor begins.</p>
+        <a class="focus-link" href="services.html#assurance">View the service &rarr;</a>
       </div>
       <div class="focus-item">
         <div class="fnum">04</div>
-        <h4>Carbon accounting</h4>
-        <p>Basic Scope 1/2 (and early Scope 3) accounting for companies just starting to measure.</p>
+        <h4>ESG compliance</h4>
+        <p>Establishing which environmental, social and governance requirements apply and where the gaps are, including supplier data and Pakistan and South Asia regulatory research.</p>
+        <a class="focus-link" href="services.html#compliance">View the service &rarr;</a>
       </div>
     </div>
   </section>
