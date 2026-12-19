@@ -61,3 +61,38 @@
 @media(max-width:900px){.gx-res{grid-template-columns:1fr}.gx-sq{max-width:520px;margin:0 auto}.gx-door{min-height:440px}}
 @media(prefers-reduced-motion:reduce){.gx-ring,.gx-sq-track{transition:none}}
 @media(max-width:520px){.gx-sq-img{flex-basis:40%}.gx-sq-body{gap:6px;padding:14px 18px 60px}.gx-sq-body small{-webkit-line-clamp:2}.gx-sq-body .gx-go{display:none}.gx-sq-body b{font-size:18px}}
+
+/* ---------- revolving door: white stage, softer cards ---------- */
+.gx-door{background:radial-gradient(120% 90% at 50% 38%,#f1f8f3 0%,#fbfdfb 55%,#ffffff 100%);color:var(--ink,#0f3d2e);border:1px solid var(--line,#b6cdbb);border-top:3px solid var(--leaf,#3fa863)}
+.gx-door::before{content:"";position:absolute;left:50%;bottom:74px;width:min(78%,520px);height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,61,46,.22),rgba(15,61,46,0) 70%);z-index:0;pointer-events:none}
+.gx-stage{z-index:1}
+.gx-face{border:1px solid var(--line,#b6cdbb);border-radius:14px;overflow:hidden;box-shadow:0 22px 34px -22px rgba(15,61,46,.55),0 2px 6px rgba(15,61,46,.08);transition:opacity .6s,filter .6s}
+.gx-face:not(.front){opacity:.8;filter:saturate(.75) brightness(.97)}
+.gx-face.front{box-shadow:0 28px 40px -22px rgba(15,61,46,.6),0 4px 10px rgba(15,61,46,.1)}
+.gx-face-body{padding:16px 18px 18px;gap:9px}
+.gx-face-body b{font-size:19px}
+.gx-door-bar{background:#fff;border-top:1px solid var(--line,#b6cdbb);color:var(--ink,#0f3d2e);padding:11px 18px}
+.gx-door .gx-dots button{background:#a8c9b2;opacity:1;height:5px}
+.gx-door .gx-dots button.on{background:var(--leaf,#3fa863)}
+.gx-door .gx-ctl button{border:1px solid var(--line,#b6cdbb);border-radius:50%;background:#fff;color:var(--ink,#0f3d2e)}
+.gx-door .gx-ctl button:hover{background:var(--ink,#0f3d2e);color:#fff;border-color:var(--ink,#0f3d2e)}
+.gx-door:focus-visible,.gx-door .gx-face:focus-visible{outline-color:var(--leaf,#3fa863)}
+
+/* ---------- revolving door: interaction polish ---------- */
+.gx-stage{perspective-origin:calc(50% + var(--ox,0px)) calc(42% + var(--oy,0px))}
+.gx-face{cursor:pointer;transition:opacity .6s,filter .6s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.gx-face.front:hover{transform:rotateY(calc(var(--i)*var(--step,72deg))) translateZ(calc(var(--r,200px) + 22px));box-shadow:0 36px 46px -22px rgba(15,61,46,.65),0 6px 14px rgba(15,61,46,.12)}
+.gx-face:not(.front):hover{opacity:1;filter:none}
+.gx-face-img img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gx-face.front:hover .gx-face-img img{transform:scale(1.07)}
+.gx-face .gx-go{transition:letter-spacing .25s,color .2s}
+.gx-face.front:hover .gx-go{letter-spacing:.16em}
+.gx-door .gx-dots button{position:relative;overflow:hidden;transition:width .35s ease,background .2s}
+.gx-door .gx-dots button:hover{background:#7fb58f}
+.gx-door .gx-dots button.on{width:46px;background:#cfe3d5}
+.gx-door .gx-dots button.on::after{content:"";position:absolute;inset:0;background:var(--leaf,#3fa863);transform-origin:0 50%;animation:gxFill 4.2s linear forwards}
+.gx-door.is-hov .gx-dots button.on::after,.gx-door.is-held .gx-dots button.on::after{animation-play-state:paused}
+@keyframes gxFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gx-count{margin-left:auto;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--stamp,#2f8a4f)}
+.gx-door-bar .gx-dots{margin-right:0}
+@media(prefers-reduced-motion:reduce){.gx-door .gx-dots button.on::after{animation:none;transform:scaleX(1)}.gx-face,.gx-face-img img{transition:none}}

@@ -406,3 +406,67 @@ html body.insights-page .ins-img{aspect-ratio:16/6.6}
 .hh-noimg .hh-slide{grid-template-columns:1fr}
 .hh-noimg .hh-copy b{max-width:44ch}
 .hh-noimg .hh-copy small{max-width:70ch}
+
+/* ---- news page: white carousel + tidy card grid ---- */
+html body.insights-page .hh-car{background:var(--white,#fbfdfb);color:var(--ink,#0f3d2e);min-height:500px;border-bottom:1px solid var(--line,#b6cdbb)}
+html body.insights-page .hh-slide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--white,#fbfdfb);color:var(--ink,#0f3d2e)}
+html body.insights-page .hh-copy{justify-content:center;gap:14px;padding:36px clamp(24px,4vw,64px) 96px}
+html body.insights-page .hh-copy b{font-size:clamp(24px,2.5vw,34px);line-height:1.15;max-width:30ch;color:var(--ink,#0f3d2e)}
+html body.insights-page .hh-copy small{font-size:clamp(15px,1.3vw,17.5px);color:var(--ink-soft,#3f5f50);max-width:52ch}
+html body.insights-page .hh-kind{background:var(--mint,#dff1e3);color:var(--stamp,#2f8a4f)}
+html body.insights-page .hh-go{color:var(--stamp,#2f8a4f)}
+html body.insights-page .hh-side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:34px clamp(24px,4vw,64px) 96px;background:linear-gradient(160deg,#eef7f0,#dff1e3);border-left:1px solid var(--line,#b6cdbb);overflow:hidden}
+html body.insights-page .hh-side em{font:600 clamp(90px,11vw,150px)/.9 'Fraunces',Georgia,serif;font-style:normal;color:var(--leaf,#3fa863);opacity:.28;letter-spacing:-.04em}
+html body.insights-page .hh-side b{font:600 clamp(18px,1.8vw,24px) 'Fraunces',Georgia,serif;color:var(--ink,#0f3d2e);margin-top:6px}
+html body.insights-page .hh-side small{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--stamp,#2f8a4f)}
+html body.insights-page .hh-bar{background:none;border-top:1px solid var(--line,#b6cdbb);padding:12px clamp(18px,3vw,48px);background:var(--white,#fbfdfb)}
+html body.insights-page .hh-dot{background:#cfe0d3;height:5px}
+html body.insights-page .hh-dot:hover{background:#a8c9b2}
+html body.insights-page .hh-dot i{background:var(--leaf,#3fa863)}
+html body.insights-page .hh-count{color:var(--stamp,#2f8a4f)}
+html body.insights-page .hh-ctl button{color:var(--ink,#0f3d2e);background:#fff;border:1px solid var(--line,#b6cdbb);border-radius:50%}
+html body.insights-page .hh-ctl button:hover{background:var(--ink,#0f3d2e);color:#fff;border-color:var(--ink,#0f3d2e)}
+html body.insights-page .hh-car:focus-visible,html body.insights-page .hh-slide:focus-visible{outline-color:var(--leaf,#3fa863)}
+
+html body.insights-page section.ins-tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:none;margin:0;padding:32px var(--px,48px) 48px}
+html body.insights-page .ins-tl::before,html body.insights-page .ins-card::after{display:none}
+html body.insights-page .ins-card:nth-child(n){grid-column:auto;margin-top:0;align-self:stretch}
+html body.insights-page .ins-body{height:100%;gap:8px;padding:20px 22px 20px}
+html body.insights-page .ins-body h2{font-size:clamp(19px,1.6vw,22px)}
+html body.insights-page .ins-body p{font-size:15px;line-height:1.55}
+html body.insights-page .ins-body .go{margin-top:auto;padding-top:8px}
+@media(max-width:1000px){html body.insights-page section.ins-tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  html body.insights-page .hh-slide{grid-template-columns:1fr;grid-template-rows:1fr}
+  html body.insights-page .hh-side{display:none}
+  html body.insights-page .hh-car{min-height:480px}
+  html body.insights-page .hh-copy{padding:26px 22px 84px}
+  html body.insights-page section.ins-tl{grid-template-columns:1fr;padding-left:var(--px,24px)}
+}
+
+/* ---- tools & guides: white carousel, artwork shown whole ---- */
+html body.tools-list .hh-car{background:var(--white,#fbfdfb);color:var(--ink,#0f3d2e);min-height:440px;border-bottom:1px solid var(--line,#b6cdbb)}
+html body.tools-list .hh-slide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--white,#fbfdfb);color:var(--ink,#0f3d2e)}
+html body.tools-list .hh-copy{justify-content:center;gap:14px;padding:34px clamp(24px,4vw,64px) 88px}
+html body.tools-list .hh-copy b{font-size:clamp(26px,2.8vw,38px);line-height:1.12;max-width:20ch;color:var(--ink,#0f3d2e)}
+html body.tools-list .hh-copy small{font-size:clamp(15px,1.3vw,17.5px);color:var(--ink-soft,#3f5f50);max-width:46ch}
+html body.tools-list .hh-kind{color:var(--ink,#0f3d2e)}
+html body.tools-list .hh-go{color:var(--stamp,#2f8a4f)}
+html body.tools-list .hh-img{clip-path:none;position:relative;background:linear-gradient(160deg,#eef7f0,#dff1e3);border-left:1px solid var(--line,#b6cdbb)}
+html body.tools-list .hh-img::after{display:none}
+html body.tools-list .hh-img img{position:absolute;inset:26px clamp(24px,3vw,48px) 86px;width:calc(100% - 2*clamp(24px,3vw,48px));height:calc(100% - 112px);object-fit:contain;transform:none !important;transition:none;filter:drop-shadow(0 16px 22px rgba(15,61,46,.25))}
+html body.tools-list .hh-bar{background:var(--white,#fbfdfb);border-top:1px solid var(--line,#b6cdbb);padding:12px clamp(18px,3vw,48px)}
+html body.tools-list .hh-dot{background:#cfe0d3;height:5px}
+html body.tools-list .hh-dot:hover{background:#a8c9b2}
+html body.tools-list .hh-dot i{background:var(--leaf,#3fa863)}
+html body.tools-list .hh-count{color:var(--stamp,#2f8a4f)}
+html body.tools-list .hh-ctl button{color:var(--ink,#0f3d2e);background:#fff;border:1px solid var(--line,#b6cdbb);border-radius:50%}
+html body.tools-list .hh-ctl button:hover{background:var(--ink,#0f3d2e);color:#fff;border-color:var(--ink,#0f3d2e)}
+html body.tools-list .hh-car:focus-visible,html body.tools-list .hh-slide:focus-visible{outline-color:var(--leaf,#3fa863)}
+@media(max-width:900px){
+  html body.tools-list .hh-car{min-height:560px}
+  html body.tools-list .hh-slide{grid-template-columns:1fr;grid-template-rows:auto 280px}
+  html body.tools-list .hh-img{order:2;border-left:0;border-top:1px solid var(--line,#b6cdbb)}
+  html body.tools-list .hh-img img{inset:16px 24px 76px;width:calc(100% - 48px);height:calc(100% - 92px)}
+  html body.tools-list .hh-copy{padding:26px 22px 18px}
+}

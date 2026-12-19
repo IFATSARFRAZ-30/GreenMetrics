@@ -88,6 +88,30 @@
       if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); }
     });
     swipe(root, function () { go(idx + 1); }, function () { go(idx - 1); });
+    /* click a side card to bring it to the front */
+    faces.forEach(function (f, k) {
+      f.addEventListener('click', function (e) {
+        if (f.classList.contains('front')) return;
+        e.preventDefault(); var cur = mod(idx, n), diff = mod(k - cur + n / 2, n) - n / 2; go(idx + diff); pl.restart();
+      });
+    });
+    /* mouse parallax: the door tilts its viewpoint toward the pointer */
+    if (!rm) {
+      root.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return; var r = root.getBoundingClientRect();
+        root.style.setProperty('--ox', (((e.clientX - r.left) / r.width - .5) * 90).toFixed(1) + 'px');
+        root.style.setProperty('--oy', (((e.clientY - r.top) / r.height - .5) * 40).toFixed(1) + 'px');
+      });
+      root.addEventListener('pointerleave', function () { root.style.setProperty('--ox', '0px'); root.style.setProperty('--oy', '0px'); });
+    }
+    /* slide counter + autoplay progress state */
+    var cnt = d.createElement('span'); cnt.className = 'gx-count'; cnt.setAttribute('aria-hidden', 'true');
+    var barEl = $('.gx-door-bar', root); barEl.insertBefore(cnt, $('.gx-ctl', barEl));
+    function pad(v) { return (v < 10 ? '0' : '') + v; }
+    var baseGo = go; go = function (k) { baseGo(k); cnt.textContent = pad(mod(k, n) + 1) + ' / ' + pad(n); };
+    root.addEventListener('mouseenter', function () { root.classList.add('is-hov'); });
+    root.addEventListener('mouseleave', function () { root.classList.remove('is-hov'); });
+    $('.gx-pp', root).addEventListener('click', function () { root.classList.toggle('is-held'); });
     go(0);
   }
 
