@@ -298,17 +298,6 @@ html body:not(.home) .contact-card .carrow{font-size:13px;margin-top:auto;paddin
 @media(max-width:1100px){html body:not(.home) .contact-body .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){html body:not(.home) .contact-body .contact-grid{grid-template-columns:1fr}}
 
-/* ---------- paid ---------- */
-html body:not(.home) .hero.hero-tall{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.paid-icon{width:84px;height:84px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink);display:grid;place-items:center;margin:0 auto 22px}
-.paid-icon svg{width:38px;height:38px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.soon-chip{display:inline-block;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#a8dcc0;padding:6px 14px;margin-bottom:20px}
-html body:not(.home) .paid-free{background:var(--mint)}
-html body:not(.home) .paid-free h2{font:600 28px 'Fraunces',serif;text-align:center;margin:0 0 6px;color:var(--ink)}
-html body:not(.home) section.paid-free p.sub{text-align:center;font-size:18px !important;color:var(--ink-soft);margin:0 auto 26px !important;max-width:none !important}
-.paid-free .tri{max-width:1300px;margin:0 auto}
-.paid-free .c b{font-size:21px}
-.paid-free .c small{font-size:16.5px}
 
 /* ---------- services ---------- */
 .svc-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -500,13 +489,11 @@ html body.rd td textarea{min-height:64px}
 
 /* tools & guides sections */
 .grp{font:600 30px 'Fraunces',serif;color:var(--ink);margin:0;padding:38px var(--px) 0}
-.grp-note{padding:14px var(--px) 54px}
-.grp-note p{margin:0;max-width:64ch;font-size:17px;line-height:1.65;color:var(--ink-soft);border:1px dashed var(--line);background:var(--white);padding:20px 24px}
 .tg{display:inline-block;font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
 html body.rd .list{padding-top:22px !important;padding-bottom:30px !important}
-@media(max-width:640px){.grp{font-size:25px;padding:30px 22px 0}.grp-note{padding:12px 22px 40px}}
-</style>
+@media(max-width:640px){.grp{font-size:25px;padding:30px 22px 0}</style>
 <link rel="stylesheet" href="assets/gm-fx.css">
+<link rel="stylesheet" href="assets/gm-tools.css">
 </head>
 <body class="rd tools-list">
 <div class="sheet">
@@ -524,12 +511,8 @@ html body.rd .list{padding-top:22px !important;padding-bottom:30px !important}
   <div class="hh hh-solo hh-mini" aria-label="What to expect">
     <div class="hh-car" role="region" aria-roledescription="carousel" aria-label="What to expect on this page" tabindex="0">
       <a class="hh-slide" href="courses/gri-ifrs-s1-s2.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy"><span class="hh-kind k-course">Free course</span><b>Understanding GRI &amp; IFRS S1/S2</b><small>Ten lessons with worksheets, assignments and a certificate. Free with sign-up.</small><span class="hh-go">Open the course <i>&rarr;</i></span></span>
+        <span class="hh-copy"><span class="hh-kind k-course">Course</span><b>Understanding GRI &amp; IFRS S1/S2</b><small>Ten lessons with worksheets, assignments and a certificate. Sign up to save your progress.</small><span class="hh-go">Open the course <i>&rarr;</i></span></span>
         <span class="hh-img"><img src="images/course-gri-ifrs.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" href="#paid-guides" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy"><span class="hh-kind">On the way</span><b>Paid guides and templates</b><small>In-depth guides and templates are being prepared and will be listed here when they are ready.</small><span class="hh-go">See what is planned <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/guide-paid.svg" alt="" width="800" height="500"></span>
       </a>
       <a class="hh-slide" href="articles.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy"><span class="hh-kind k-guide">Read and watch</span><b>Articles and videos</b><small>The explainers behind these tools, in plain language.</small><span class="hh-go">Browse articles and videos <i>&rarr;</i></span></span>
@@ -537,7 +520,7 @@ html body.rd .list{padding-top:22px !important;padding-bottom:30px !important}
       </a>
       <div class="hh-bar">
         <div class="hh-dots" role="group" aria-label="Choose a slide"></div>
-        <span class="hh-count" aria-hidden="true">01 / 03</span>
+        <span class="hh-count" aria-hidden="true">01 / 02</span>
         <div class="hh-ctl"><button type="button" class="hh-prev" aria-label="Previous slide">&lsaquo;</button><button type="button" class="hh-pp" aria-label="Pause slideshow" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="hh-next" aria-label="Next slide">&rsaquo;</button></div>
       </div>
     </div>
@@ -545,8 +528,8 @@ html body.rd .list{padding-top:22px !important;padding-bottom:30px !important}
 
   <nav class="pg-jump pg-jump-bar" aria-label="On this page"><span class="pg-jump-lbl">Jump to</span>
     <a href="#courses">Courses <i>&darr;</i></a>
-    <a href="#free-tools">Free tools and guides <i>&darr;</i></a>
-    <a href="#paid-guides">Paid guides and templates <i>&darr;</i></a>
+    <a href="#templates">Templates, checklists and guides <i>&darr;</i></a>
+    <a href="#tools">Tools <i>&darr;</i></a>
   </nav>
   <h2 class="grp" id="courses">Courses</h2>
   <p class="grp-sub">Learn step by step, with worksheets, assignments and a certificate.</p>
@@ -555,40 +538,71 @@ html body.rd .list{padding-top:22px !important;padding-bottom:30px !important}
       <span class="thumb"><img src="images/course-gri-ifrs.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="num">01</span>
       <span class="body">
-        <span class="tg">Course &middot; free with sign-up</span>
+        <span class="tg">Course &middot; sign-up required</span>
         <h3>Understanding GRI &amp; IFRS S1/S2</h3>
-        <p>Ten lessons on how GRI and IFRS S1/S2 differ, how materiality works under each, how a GRI report is built, and how each IFRS S1/S2 disclosure is structured. Includes a worksheet for every lesson, six multiple-choice assignments, and a 40-question final assessment that unlocks a certificate at 70%. A free account saves your progress.</p>
+        <p>Ten lessons on how GRI and IFRS S1/S2 differ, how materiality works under each, how a GRI report is built, and how each IFRS S1/S2 disclosure is structured. Includes a worksheet for every lesson, six multiple-choice assignments, and a 40-question final assessment that unlocks a certificate at 70%. An account saves your progress.</p>
         <span class="go">Open the course &rarr;</span>
       </span>
     </a>
   </div>
 
-  <h2 class="grp" id="free-tools">Free tools and guides</h2>
-  <p class="grp-sub">Use the tools to check where you stand. Use the reference to understand a topic.</p>
-  <section class="ins-tl" aria-label="Free tools and guides">
-    <a class="ins-card" href="tools/quickscan.html">
-      <span class="ins-img"><img src="images/art-gri-ifrs.svg" alt="" width="800" height="500" loading="lazy"></span>
-      <span class="ins-body"><span class="ins-meta">Free tool</span><h3>IFRS S1/S2 QuickScan</h3><p>A fifteen-question self-check covering applicability, disclosures, data, governance and evidence. You get an indicative result on screen and can email your answers for review.</p><span class="go">Open the QuickScan &rarr;</span></span>
+  <div class="tg-split">
+  <section class="tg-col" id="templates" aria-label="Templates, checklists and guides">
+    <h2 class="grp">Templates, checklists and guides</h2>
+    <p class="grp-sub">Structure your work, then keep the evidence.</p>
+    <div class="tg-list">
+    <a class="tg-item" href="tools/assurance-readiness-checklist.html">
+      <span class="tg-img"><img src="images/guide-assurance-checklist.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Checklist</span><h3>Assurance readiness checklist</h3><p>32 checks to test whether your sustainability data is ready for limited or reasonable assurance under ISSA 5000 and ISAE 3000/3410. Scores your readiness and lists the gaps to close first.</p><span class="go">Open the checklist &rarr;</span></span>
     </a>
-    <a class="ins-card" href="tools/cbam-csrd-checklist.html">
-      <span class="ins-img"><img src="images/tool-cbam.svg" alt="" width="800" height="500" loading="lazy"></span>
-      <span class="ins-body"><span class="ins-meta">Free tool</span><h3>CBAM / CSRD readiness checklist</h3><p>Interactive, tickable checklist for Pakistani exporters selling into the EU: seven boxes covering scope, buyers, the value-chain cap, and your response protocol.</p><span class="go">Open the checklist &rarr;</span></span>
+    <a class="tg-item" href="tools/cbam-csrd-checklist.html">
+      <span class="tg-img"><img src="images/tool-cbam.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Checklist</span><h3>CBAM / CSRD readiness checklist</h3><p>Interactive, tickable checklist for Pakistani exporters selling into the EU: seven boxes covering scope, buyers, the value-chain cap and your response protocol.</p><span class="go">Open the checklist &rarr;</span></span>
     </a>
-    <a class="ins-card" href="tools/materiality-assessment.html">
-      <span class="ins-img"><img src="images/tool-materiality.svg" alt="" width="800" height="500" loading="lazy"></span>
-      <span class="ins-body"><span class="ins-meta">Free tool</span><h3>Materiality assessment worksheet</h3><p>Sort every impact and risk into GRI-material, IFRS-material, both, or neither. Add rows as you go, and download a PDF.</p><span class="go">Open the worksheet &rarr;</span></span>
+    <a class="tg-item" href="downloads/Supplier_ESG_Questionnaire_and_Response_Guide.docx" download>
+      <span class="tg-img"><img src="images/guide-supplier-questionnaire.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Template &middot; Word</span><h3>Supplier ESG questionnaire and response guide</h3><p>A 34-question form a buyer can send to suppliers, with an evidence column, plus a guide that shows suppliers how to answer well.</p><span class="go">Download the template &rarr;</span></span>
     </a>
-    <a class="ins-card" href="tools/comparison-guide.html">
-      <span class="ins-img"><img src="images/guide-comparison.svg" alt="" width="800" height="500" loading="lazy"></span>
-      <span class="ins-body"><span class="ins-meta">Free reference</span><h3>GRI vs IFRS S1/S2 comparison</h3><p>A one-page reference on how the two frameworks differ: core question, materiality test, and where they overlap.</p><span class="go">Open the guide &rarr;</span></span>
+    <a class="tg-item" href="downloads/ESG_Data_Collection_Workbook.xlsx" download>
+      <span class="tg-img"><img src="images/guide-data-workbook.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Template &middot; Excel</span><h3>ESG data collection workbook</h3><p>Environmental, social and governance data sheets with an owner, source and review status for each metric, a Scope 1 and 2 calculation sheet, an evidence log and a KPI summary.</p><span class="go">Download the workbook &rarr;</span></span>
     </a>
+    <a class="tg-item" href="tools/esg-glossary.html">
+      <span class="tg-img"><img src="images/guide-glossary.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Guide</span><h3>ESG glossary</h3><p>54 plain-language terms across frameworks, climate, assurance, trade and Pakistan-specific bodies. Searchable and filterable.</p><span class="go">Open the glossary &rarr;</span></span>
+    </a>
+    <a class="tg-item" href="tools/comparison-guide.html">
+      <span class="tg-img"><img src="images/guide-comparison.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Guide</span><h3>GRI vs IFRS S1/S2 comparison</h3><p>A one-page reference on how the two frameworks differ: core question, materiality test, and where they overlap.</p><span class="go">Open the guide &rarr;</span></span>
+    </a>
+    </div>
   </section>
-
-  <h2 class="grp" id="paid-guides">Paid guides and templates</h2>
-  <p class="grp-sub">In-depth guides and templates, for when you need more than the free resources.</p>
-  <div class="grp-note has-art">
-    <span class="thumb"><img src="images/guide-paid.svg" alt="" width="800" height="500" loading="lazy"></span>
-    <p>In-depth paid guides and templates are being prepared and will be listed here when they are ready.</p>
+  <section class="tg-col" id="tools" aria-label="Tools">
+    <h2 class="grp">Tools</h2>
+    <p class="grp-sub">Use the tools to check where you stand.</p>
+    <div class="tg-list">
+    <a class="tg-item" href="tools/quickscan.html">
+      <span class="tg-img"><img src="images/art-gri-ifrs.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Tool</span><h3>IFRS S1/S2 QuickScan</h3><p>A fifteen-question self-check covering applicability, disclosures, data, governance and evidence. You get an indicative result on screen and can email your answers for review.</p><span class="go">Open the QuickScan &rarr;</span></span>
+    </a>
+    <a class="tg-item" href="tools/scope-1-2-carbon-calculator.html">
+      <span class="tg-img"><img src="images/tool-carbon-calculator.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Tool</span><h3>Scope 1 and 2 carbon calculator</h3><p>Enter fuel, refrigerant and electricity data, edit the emission factors, and download a calculation log you can hand to an assurance provider.</p><span class="go">Open the calculator &rarr;</span></span>
+    </a>
+    <a class="tg-item" href="tools/esg-regulatory-tracker.html">
+      <span class="tg-img"><img src="images/tool-reg-tracker.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Tool</span><h3>ESG regulatory tracker</h3><p>What applies to Pakistani listed companies and exporters across SECP, ICAP, IAASB, ISSB, CBAM and CSRD, with dates, status and sources.</p><span class="go">Open the tracker &rarr;</span></span>
+    </a>
+    <a class="tg-item" href="tools/double-materiality-tool.html">
+      <span class="tg-img"><img src="images/tool-double-materiality.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Tool</span><h3>Double materiality tool</h3><p>Score topics on impact and financial effect, set a threshold, and plot the materiality matrix. Download the results as CSV.</p><span class="go">Open the tool &rarr;</span></span>
+    </a>
+    <a class="tg-item" href="tools/materiality-assessment.html">
+      <span class="tg-img"><img src="images/tool-materiality.svg" alt="" width="800" height="500" loading="lazy"></span>
+      <span class="tg-body"><span class="tg-meta">Tool</span><h3>Materiality assessment worksheet</h3><p>Sort every impact and risk into GRI-material, IFRS-material, both, or neither. Add rows as you go, and download a PDF.</p><span class="go">Open the worksheet &rarr;</span></span>
+    </a>
+    </div>
+  </section>
   </div>
 
   <footer>

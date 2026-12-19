@@ -264,17 +264,6 @@ html body:not(.home) .contact-card .carrow{font-size:13px;margin-top:auto;paddin
 @media(max-width:1100px){html body:not(.home) .contact-body .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){html body:not(.home) .contact-body .contact-grid{grid-template-columns:1fr}}
 
-/* ---------- paid ---------- */
-html body:not(.home) .hero.hero-tall{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.paid-icon{width:84px;height:84px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink);display:grid;place-items:center;margin:0 auto 22px}
-.paid-icon svg{width:38px;height:38px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.soon-chip{display:inline-block;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#a8dcc0;padding:6px 14px;margin-bottom:20px}
-html body:not(.home) .paid-free{background:var(--mint)}
-html body:not(.home) .paid-free h2{font:600 28px 'Fraunces',serif;text-align:center;margin:0 0 6px;color:var(--ink)}
-html body:not(.home) section.paid-free p.sub{text-align:center;font-size:18px !important;color:var(--ink-soft);margin:0 auto 26px !important;max-width:none !important}
-.paid-free .tri{max-width:1300px;margin:0 auto}
-.paid-free .c b{font-size:21px}
-.paid-free .c small{font-size:16.5px}
 
 /* ---------- services ---------- */
 .svc-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -465,6 +454,7 @@ html body.rd td textarea{min-height:64px}
 
 </style>
 <link rel="stylesheet" href="assets/gm-fx.css">
+<link rel="stylesheet" href="assets/gm-home.css">
 </head>
 <body class="home">
 <div class="sheet">
@@ -479,26 +469,8 @@ html body.rd td textarea{min-height:64px}
     <a href="contact.html">Contact</a>
   </nav>
 
-  <section class="hh" aria-label="Featured content">
-    <div class="hh-car" id="gmCar" role="region" aria-roledescription="carousel" aria-label="Featured articles, tools, courses and videos" tabindex="0">
-      <a class="hh-slide" data-kind="Articles" href="articles/ifrs-s1-s2-pakistan-first-year-guide.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind ">Article</span>
-          <b>IFRS S1 and S2 in Pakistan: A First-Year Guide</b>
-          <small>Which SECP phase you are in, what year one requires, and when assurance begins.</small>
-          <span class="hh-go">Read the article <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/art-pakistan-ifrs.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" data-kind="Articles" href="articles/ghg-inventory-assurance-ready.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind ">Article</span>
-          <b>Building a Greenhouse Gas Inventory an Auditor Can Assure</b>
-          <small>Boundaries, Scope 1, 2 and 3, and the evidence trail an ISAE 3410 engagement asks for.</small>
-          <span class="hh-go">Read the article <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/art-ghg-inventory.svg" alt="" width="800" height="500"></span>
-      </a>
+  <section class="hh" aria-label="Featured articles and latest insights">
+    <div class="hh-car" id="gmCar" role="region" aria-roledescription="carousel" aria-label="Featured articles" tabindex="0">
       <a class="hh-slide" data-kind="Articles" href="articles/sustainability-assurance-isae-3000-3410.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy">
           <span class="hh-kind ">Article</span>
@@ -526,70 +498,33 @@ html body.rd td textarea{min-height:64px}
         </span>
         <span class="hh-img"><img src="images/art-gri-ifrs.svg" alt="" width="800" height="500"></span>
       </a>
-      <a class="hh-slide" data-kind="Tools" href="tools/cbam-csrd-checklist.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind k-tool">Free tool</span>
-          <b>CBAM / CSRD readiness checklist</b>
-          <small>Seven boxes to work through before your EU buyers come asking.</small>
-          <span class="hh-go">Open the checklist <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/tool-cbam.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" data-kind="Tools" href="tools/materiality-assessment.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind k-tool">Free tool</span>
-          <b>Materiality assessment worksheet</b>
-          <small>Sort your impacts and risks into GRI-material, IFRS-material, or both.</small>
-          <span class="hh-go">Open the worksheet <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/tool-materiality.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" data-kind="Tools" href="tools/comparison-guide.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind k-guide">Free guide</span>
-          <b>GRI vs IFRS S1/S2 comparison</b>
-          <small>Two frameworks, two different questions, a one-page comparison.</small>
-          <span class="hh-go">Open the guide <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/guide-comparison.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" data-kind="Tools" href="tools/quickscan.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind k-tool">Free tool</span>
-          <b>IFRS S1/S2 QuickScan</b>
-          <small>Fifteen questions on applicability, disclosures, data, governance and evidence, with an indicative result on screen.</small>
-          <span class="hh-go">Take the QuickScan <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/art-gri-ifrs.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" data-kind="Courses" href="courses/gri-ifrs-s1-s2.html" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind k-course">Free course</span>
-          <b>Understanding GRI &amp; IFRS S1/S2</b>
-          <small>Ten lessons with worksheets, assignments and a final assessment that unlocks a certificate. Free with sign-up.</small>
-          <span class="hh-go">Open the course <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/course-gri-ifrs.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" data-kind="Videos" href="https://www.youtube.com/watch?v=urWagJhYK3c" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy">
-          <span class="hh-kind k-video">Video</span>
-          <b>From the GreenMetrics channel</b>
-          <small>Watch the latest video on YouTube, and subscribe so you don't miss the next one.</small>
-          <span class="hh-go">Watch on YouTube <i>&rarr;</i></span>
-        </span>
-        <span class="hh-img"><img src="images/video-channel.svg" alt="" width="800" height="500"></span>
-      </a>
       <div class="hh-bar">
         <div class="hh-dots" role="group" aria-label="Choose a slide"></div>
-        <span class="hh-count" aria-hidden="true">01 / 11</span>
+        <span class="hh-count" aria-hidden="true">01 / 03</span>
         <div class="hh-ctl"><button type="button" class="hh-prev" aria-label="Previous slide">&lsaquo;</button><button type="button" class="hh-pp" aria-label="Pause slideshow" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="hh-next" aria-label="Next slide">&rsaquo;</button></div>
       </div>
     </div>
 
     <!--INS:START-->
-    <aside class="hh-ins" aria-label="Insights"><div class="hh-ins-list"><a class="ins-row" href="insights/california-carb-2027-reporting-relief.html"><img src="images/ins-california-carb-2027-reporting-relief.svg" alt="" width="800" height="500" loading="lazy"><span><small>8 Dec 2026 &middot; World · US</small><b>California regulator eases the way for 2027 emissions reporting</b></span></a><a class="ins-row" href="insights/gri-issb-global-reporting-system.html"><img src="images/ins-gri-issb-global-reporting-system.svg" alt="" width="800" height="500" loading="lazy"><span><small>3 Dec 2026 &middot; World · GRI</small><b>GRI proposes a global reporting system built on both GRI and ISSB</b></span></a><a class="ins-row" href="insights/eu-cbam-downstream-extension.html"><img src="images/ins-eu-cbam-downstream-extension.svg" alt="" width="800" height="500" loading="lazy"><span><small>1 Dec 2026 &middot; World · EU</small><b>EU agrees to extend its carbon border tax to 417 more steel and aluminium goods</b></span></a><a class="ins-row" href="insights/cop31-antalya-outcome.html"><img src="images/ins-cop31-antalya-outcome.svg" alt="" width="800" height="500" loading="lazy"><span><small>22 Nov 2026 &middot; World · UN</small><b>COP31 closes in Antalya without a political pact</b></span></a><a class="ins-row" href="insights/eu-sfdr-provisional-deal.html"><img src="images/ins-eu-sfdr-provisional-deal.svg" alt="" width="800" height="500" loading="lazy"><span><small>19 Nov 2026 &middot; World · EU</small><b>EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9</b></span></a><a class="ins-row" href="insights/uk-fca-esg-ratings-rules.html"><img src="images/ins-uk-fca-esg-ratings-rules.svg" alt="" width="800" height="500" loading="lazy"><span><small>3 Nov 2026 &middot; World · UK</small><b>UK finalises rules to regulate ESG ratings providers</b></span></a><a class="ins-row" href="insights/uk-cbam-default-values.html"><img src="images/ins-uk-cbam-default-values.svg" alt="" width="800" height="500" loading="lazy"><span><small>16 Oct 2026 &middot; World · UK</small><b>UK publishes default values and rates for its carbon border tax</b></span></a><a class="ins-row" href="insights/california-sb-253-first-reports.html"><img src="images/ins-california-sb-253-first-reports.svg" alt="" width="800" height="500" loading="lazy"><span><small>12 Oct 2026 &middot; World · US</small><b>California approves first-year rules for corporate emissions reporting</b></span></a><a class="ins-row" href="insights/issb-nature-related-disclosures.html"><img src="images/ins-issb-nature-related-disclosures.svg" alt="" width="800" height="500" loading="lazy"><span><small>Oct 2026 &middot; World · ISSB</small><b>ISSB consults on nature-related disclosure proposals</b></span></a><a class="ins-row" href="insights/eu-csrd-omnibus-final.html"><img src="images/ins-eu-csrd-omnibus-final.svg" alt="" width="800" height="500" loading="lazy"><span><small>22 Sep 2026 &middot; World · EU</small><b>EU finalises a much smaller CSRD after the Omnibus I package</b></span></a><a class="ins-row" href="insights/secp-esg-fund-rules.html"><img src="images/ins-secp-esg-fund-rules.svg" alt="" width="800" height="500" loading="lazy"><span><small>19 Aug 2026 &middot; Pakistan · SECP</small><b>SECP rules for ESG-labelled mutual funds take effect</b></span></a><a class="ins-row" href="insights/psx-sustainability-index.html"><img src="images/ins-psx-sustainability-index.svg" alt="" width="800" height="500" loading="lazy"><span><small>6 Jul 2026 &middot; Pakistan · PSX</small><b>PSX proposes a Sustainability Index for listed companies</b></span></a><a class="ins-row" href="insights/asia-mandatory-reporting.html"><img src="images/ins-asia-mandatory-reporting.svg" alt="" width="800" height="500" loading="lazy"><span><small>12 Apr 2026 &middot; Asia</small><b>Where sustainability reporting is already mandatory in Asia</b></span></a><a class="ins-row" href="insights/california-carb-2027-reporting-relief.html" aria-hidden="true" tabindex="-1"><img src="images/ins-california-carb-2027-reporting-relief.svg" alt="" width="800" height="500" loading="lazy"><span><small>8 Dec 2026 &middot; World · US</small><b>California regulator eases the way for 2027 emissions reporting</b></span></a><a class="ins-row" href="insights/gri-issb-global-reporting-system.html" aria-hidden="true" tabindex="-1"><img src="images/ins-gri-issb-global-reporting-system.svg" alt="" width="800" height="500" loading="lazy"><span><small>3 Dec 2026 &middot; World · GRI</small><b>GRI proposes a global reporting system built on both GRI and ISSB</b></span></a><a class="ins-row" href="insights/eu-cbam-downstream-extension.html" aria-hidden="true" tabindex="-1"><img src="images/ins-eu-cbam-downstream-extension.svg" alt="" width="800" height="500" loading="lazy"><span><small>1 Dec 2026 &middot; World · EU</small><b>EU agrees to extend its carbon border tax to 417 more steel and aluminium goods</b></span></a><a class="ins-row" href="insights/cop31-antalya-outcome.html" aria-hidden="true" tabindex="-1"><img src="images/ins-cop31-antalya-outcome.svg" alt="" width="800" height="500" loading="lazy"><span><small>22 Nov 2026 &middot; World · UN</small><b>COP31 closes in Antalya without a political pact</b></span></a><a class="ins-row" href="insights/eu-sfdr-provisional-deal.html" aria-hidden="true" tabindex="-1"><img src="images/ins-eu-sfdr-provisional-deal.svg" alt="" width="800" height="500" loading="lazy"><span><small>19 Nov 2026 &middot; World · EU</small><b>EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9</b></span></a><a class="ins-row" href="insights/uk-fca-esg-ratings-rules.html" aria-hidden="true" tabindex="-1"><img src="images/ins-uk-fca-esg-ratings-rules.svg" alt="" width="800" height="500" loading="lazy"><span><small>3 Nov 2026 &middot; World · UK</small><b>UK finalises rules to regulate ESG ratings providers</b></span></a><a class="ins-row" href="insights/uk-cbam-default-values.html" aria-hidden="true" tabindex="-1"><img src="images/ins-uk-cbam-default-values.svg" alt="" width="800" height="500" loading="lazy"><span><small>16 Oct 2026 &middot; World · UK</small><b>UK publishes default values and rates for its carbon border tax</b></span></a><a class="ins-row" href="insights/california-sb-253-first-reports.html" aria-hidden="true" tabindex="-1"><img src="images/ins-california-sb-253-first-reports.svg" alt="" width="800" height="500" loading="lazy"><span><small>12 Oct 2026 &middot; World · US</small><b>California approves first-year rules for corporate emissions reporting</b></span></a><a class="ins-row" href="insights/issb-nature-related-disclosures.html" aria-hidden="true" tabindex="-1"><img src="images/ins-issb-nature-related-disclosures.svg" alt="" width="800" height="500" loading="lazy"><span><small>Oct 2026 &middot; World · ISSB</small><b>ISSB consults on nature-related disclosure proposals</b></span></a><a class="ins-row" href="insights/eu-csrd-omnibus-final.html" aria-hidden="true" tabindex="-1"><img src="images/ins-eu-csrd-omnibus-final.svg" alt="" width="800" height="500" loading="lazy"><span><small>22 Sep 2026 &middot; World · EU</small><b>EU finalises a much smaller CSRD after the Omnibus I package</b></span></a><a class="ins-row" href="insights/secp-esg-fund-rules.html" aria-hidden="true" tabindex="-1"><img src="images/ins-secp-esg-fund-rules.svg" alt="" width="800" height="500" loading="lazy"><span><small>19 Aug 2026 &middot; Pakistan · SECP</small><b>SECP rules for ESG-labelled mutual funds take effect</b></span></a><a class="ins-row" href="insights/psx-sustainability-index.html" aria-hidden="true" tabindex="-1"><img src="images/ins-psx-sustainability-index.svg" alt="" width="800" height="500" loading="lazy"><span><small>6 Jul 2026 &middot; Pakistan · PSX</small><b>PSX proposes a Sustainability Index for listed companies</b></span></a><a class="ins-row" href="insights/asia-mandatory-reporting.html" aria-hidden="true" tabindex="-1"><img src="images/ins-asia-mandatory-reporting.svg" alt="" width="800" height="500" loading="lazy"><span><small>12 Apr 2026 &middot; Asia</small><b>Where sustainability reporting is already mandatory in Asia</b></span></a></div></aside>
+    <aside class="hh-ins" aria-label="Insights"><div class="hh-ins-list"><a class="ins-row" href="insights/california-carb-2027-reporting-relief.html"><span><small>8 Dec 2026 &middot; World · US</small><b>California regulator eases the way for 2027 emissions reporting</b></span></a><a class="ins-row" href="insights/gri-issb-global-reporting-system.html"><span><small>3 Dec 2026 &middot; World · GRI</small><b>GRI proposes a global reporting system built on both GRI and ISSB</b></span></a><a class="ins-row" href="insights/eu-cbam-downstream-extension.html"><span><small>1 Dec 2026 &middot; World · EU</small><b>EU agrees to extend its carbon border tax to 417 more steel and aluminium goods</b></span></a><a class="ins-row" href="insights/cop31-antalya-outcome.html"><span><small>22 Nov 2026 &middot; World · UN</small><b>COP31 closes in Antalya without a political pact</b></span></a><a class="ins-row" href="insights/eu-sfdr-provisional-deal.html"><span><small>19 Nov 2026 &middot; World · EU</small><b>EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9</b></span></a><a class="ins-row" href="insights/uk-fca-esg-ratings-rules.html"><span><small>3 Nov 2026 &middot; World · UK</small><b>UK finalises rules to regulate ESG ratings providers</b></span></a><a class="ins-row" href="insights/uk-cbam-default-values.html"><span><small>16 Oct 2026 &middot; World · UK</small><b>UK publishes default values and rates for its carbon border tax</b></span></a><a class="ins-row" href="insights/california-sb-253-first-reports.html"><span><small>12 Oct 2026 &middot; World · US</small><b>California approves first-year rules for corporate emissions reporting</b></span></a><a class="ins-row" href="insights/issb-nature-related-disclosures.html"><span><small>Oct 2026 &middot; World · ISSB</small><b>ISSB consults on nature-related disclosure proposals</b></span></a><a class="ins-row" href="insights/eu-csrd-omnibus-final.html"><span><small>22 Sep 2026 &middot; World · EU</small><b>EU finalises a much smaller CSRD after the Omnibus I package</b></span></a><a class="ins-row" href="insights/secp-esg-fund-rules.html"><span><small>19 Aug 2026 &middot; Pakistan · SECP</small><b>SECP rules for ESG-labelled mutual funds take effect</b></span></a><a class="ins-row" href="insights/psx-sustainability-index.html"><span><small>6 Jul 2026 &middot; Pakistan · PSX</small><b>PSX proposes a Sustainability Index for listed companies</b></span></a><a class="ins-row" href="insights/asia-mandatory-reporting.html"><span><small>12 Apr 2026 &middot; Asia</small><b>Where sustainability reporting is already mandatory in Asia</b></span></a><a class="ins-row" href="insights/california-carb-2027-reporting-relief.html" aria-hidden="true" tabindex="-1"><span><small>8 Dec 2026 &middot; World · US</small><b>California regulator eases the way for 2027 emissions reporting</b></span></a><a class="ins-row" href="insights/gri-issb-global-reporting-system.html" aria-hidden="true" tabindex="-1"><span><small>3 Dec 2026 &middot; World · GRI</small><b>GRI proposes a global reporting system built on both GRI and ISSB</b></span></a><a class="ins-row" href="insights/eu-cbam-downstream-extension.html" aria-hidden="true" tabindex="-1"><span><small>1 Dec 2026 &middot; World · EU</small><b>EU agrees to extend its carbon border tax to 417 more steel and aluminium goods</b></span></a><a class="ins-row" href="insights/cop31-antalya-outcome.html" aria-hidden="true" tabindex="-1"><span><small>22 Nov 2026 &middot; World · UN</small><b>COP31 closes in Antalya without a political pact</b></span></a><a class="ins-row" href="insights/eu-sfdr-provisional-deal.html" aria-hidden="true" tabindex="-1"><span><small>19 Nov 2026 &middot; World · EU</small><b>EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9</b></span></a><a class="ins-row" href="insights/uk-fca-esg-ratings-rules.html" aria-hidden="true" tabindex="-1"><span><small>3 Nov 2026 &middot; World · UK</small><b>UK finalises rules to regulate ESG ratings providers</b></span></a><a class="ins-row" href="insights/uk-cbam-default-values.html" aria-hidden="true" tabindex="-1"><span><small>16 Oct 2026 &middot; World · UK</small><b>UK publishes default values and rates for its carbon border tax</b></span></a><a class="ins-row" href="insights/california-sb-253-first-reports.html" aria-hidden="true" tabindex="-1"><span><small>12 Oct 2026 &middot; World · US</small><b>California approves first-year rules for corporate emissions reporting</b></span></a><a class="ins-row" href="insights/issb-nature-related-disclosures.html" aria-hidden="true" tabindex="-1"><span><small>Oct 2026 &middot; World · ISSB</small><b>ISSB consults on nature-related disclosure proposals</b></span></a><a class="ins-row" href="insights/eu-csrd-omnibus-final.html" aria-hidden="true" tabindex="-1"><span><small>22 Sep 2026 &middot; World · EU</small><b>EU finalises a much smaller CSRD after the Omnibus I package</b></span></a><a class="ins-row" href="insights/secp-esg-fund-rules.html" aria-hidden="true" tabindex="-1"><span><small>19 Aug 2026 &middot; Pakistan · SECP</small><b>SECP rules for ESG-labelled mutual funds take effect</b></span></a><a class="ins-row" href="insights/psx-sustainability-index.html" aria-hidden="true" tabindex="-1"><span><small>6 Jul 2026 &middot; Pakistan · PSX</small><b>PSX proposes a Sustainability Index for listed companies</b></span></a><a class="ins-row" href="insights/asia-mandatory-reporting.html" aria-hidden="true" tabindex="-1"><span><small>12 Apr 2026 &middot; Asia</small><b>Where sustainability reporting is already mandatory in Asia</b></span></a></div></aside>
     <!--INS:END-->
+  </section>
+
+  <section class="gx-res" id="resources" aria-label="Templates, guides, checklists and tools">
+    <div class="gx-col">
+      <div class="gx-head"><h2>Templates, guides &amp; checklists</h2><a href="tools-guides.html#templates">See all &rarr;</a></div>
+      <div class="gx-sq" id="gxSq" role="region" aria-roledescription="carousel" aria-label="Templates, guides and checklists" tabindex="0">
+        <div class="gx-sq-track"><a class="gx-sq-slide" href="tools/assurance-readiness-checklist.html" aria-hidden="true" tabindex="-1"><span class="gx-sq-img"><img src="images/guide-assurance-checklist.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-sq-body"><span class="gx-kind k-guide">Checklist</span><b>Assurance readiness checklist</b><small>32 checks to test whether your sustainability data is ready for limited or reasonable assurance under ISSA 5000 and ISAE 3000/3410.</small><span class="gx-go">Open the checklist &rarr;</span></span></a><a class="gx-sq-slide" href="tools/cbam-csrd-checklist.html" aria-hidden="true" tabindex="-1"><span class="gx-sq-img"><img src="images/tool-cbam.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-sq-body"><span class="gx-kind k-guide">Checklist</span><b>CBAM / CSRD readiness checklist</b><small>Seven boxes to work through before your EU buyers come asking.</small><span class="gx-go">Open the checklist &rarr;</span></span></a><a class="gx-sq-slide" href="downloads/Supplier_ESG_Questionnaire_and_Response_Guide.docx" download aria-hidden="true" tabindex="-1"><span class="gx-sq-img"><img src="images/guide-supplier-questionnaire.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-sq-body"><span class="gx-kind k-tpl">Template</span><b>Supplier ESG questionnaire and response guide</b><small>A 34-question buyer form with an evidence column, plus a guide to answering it well. Word format.</small><span class="gx-go">Download the template &rarr;</span></span></a><a class="gx-sq-slide" href="downloads/ESG_Data_Collection_Workbook.xlsx" download aria-hidden="true" tabindex="-1"><span class="gx-sq-img"><img src="images/guide-data-workbook.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-sq-body"><span class="gx-kind k-tpl">Template</span><b>ESG data collection workbook</b><small>Excel workbook with an owner, source and review status for every metric, plus a Scope 1 and 2 calculation sheet.</small><span class="gx-go">Download the workbook &rarr;</span></span></a><a class="gx-sq-slide" href="tools/esg-glossary.html" aria-hidden="true" tabindex="-1"><span class="gx-sq-img"><img src="images/guide-glossary.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-sq-body"><span class="gx-kind ">Guide</span><b>ESG glossary</b><small>54 plain-language terms across frameworks, climate, assurance, trade and Pakistan-specific bodies.</small><span class="gx-go">Open the glossary &rarr;</span></span></a><a class="gx-sq-slide" href="tools/comparison-guide.html" aria-hidden="true" tabindex="-1"><span class="gx-sq-img"><img src="images/guide-comparison.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-sq-body"><span class="gx-kind ">Guide</span><b>GRI vs IFRS S1/S2 comparison</b><small>Two frameworks, two different questions, in a one-page comparison.</small><span class="gx-go">Open the guide &rarr;</span></span></a></div>
+        <div class="gx-sq-bar"><div class="gx-dots" role="group" aria-label="Choose a slide"></div><div class="gx-ctl"><button type="button" class="gx-prev" aria-label="Previous">&lsaquo;</button><button type="button" class="gx-pp" aria-label="Pause" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="gx-next" aria-label="Next">&rsaquo;</button></div></div>
+      </div>
+    </div>
+    <div class="gx-col">
+      <div class="gx-head"><h2>Tools</h2><a href="tools-guides.html#tools">See all &rarr;</a></div>
+      <div class="gx-door" id="gxDoor" role="region" aria-roledescription="carousel" aria-label="Tools" tabindex="0">
+        <div class="gx-stage"><div class="gx-ring"><a class="gx-face" href="tools/quickscan.html" aria-hidden="true" tabindex="-1"><span class="gx-face-img"><img src="images/art-gri-ifrs.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-face-body"><span class="gx-kind k-tool">Tool</span><b>IFRS S1/S2 QuickScan</b><small>Fifteen questions on applicability, disclosures, data, governance and evidence, with an indicative result on screen.</small><span class="gx-go">Open the tool &rarr;</span></span></a><a class="gx-face" href="tools/scope-1-2-carbon-calculator.html" aria-hidden="true" tabindex="-1"><span class="gx-face-img"><img src="images/tool-carbon-calculator.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-face-body"><span class="gx-kind k-tool">Tool</span><b>Scope 1 and 2 carbon calculator</b><small>Fuel, refrigerant and electricity inputs, editable factors and a downloadable calculation log.</small><span class="gx-go">Open the tool &rarr;</span></span></a><a class="gx-face" href="tools/esg-regulatory-tracker.html" aria-hidden="true" tabindex="-1"><span class="gx-face-img"><img src="images/tool-reg-tracker.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-face-body"><span class="gx-kind k-tool">Tool</span><b>ESG regulatory tracker</b><small>Pakistan, EU and global requirements with dates, status and sources. Filter by audience.</small><span class="gx-go">Open the tool &rarr;</span></span></a><a class="gx-face" href="tools/double-materiality-tool.html" aria-hidden="true" tabindex="-1"><span class="gx-face-img"><img src="images/tool-double-materiality.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-face-body"><span class="gx-kind k-tool">Tool</span><b>Double materiality tool</b><small>Score topics on impact and financial effect and plot the materiality matrix.</small><span class="gx-go">Open the tool &rarr;</span></span></a><a class="gx-face" href="tools/materiality-assessment.html" aria-hidden="true" tabindex="-1"><span class="gx-face-img"><img src="images/tool-materiality.svg" alt="" width="800" height="500" loading="lazy"></span><span class="gx-face-body"><span class="gx-kind k-tool">Tool</span><b>Materiality assessment worksheet</b><small>Sort impacts and risks into GRI-material, IFRS-material, both or neither.</small><span class="gx-go">Open the tool &rarr;</span></span></a></div></div>
+        <div class="gx-door-bar"><div class="gx-dots" role="group" aria-label="Choose a tool"></div><div class="gx-ctl"><button type="button" class="gx-prev" aria-label="Previous">&lsaquo;</button><button type="button" class="gx-pp" aria-label="Pause" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="gx-next" aria-label="Next">&rsaquo;</button></div></div>
+      </div>
+    </div>
   </section>
 
   <section class="sec m" id="services">
@@ -652,18 +587,14 @@ html body.rd td textarea{min-height:64px}
     <div class="hs-more"><a class="gbtn" href="services.html">Full service details</a><span>Not sure where to start? Try the free <a href="tools/quickscan.html">QuickScan</a>.</span></div>
   </section>
 
-  <div class="sec two">
-    <h2>From the channel</h2>
-    <div>
-      <div class="vid" id="ytbox"><button class="vid-play" type="button" data-yt="cpP-AxrhGnA" aria-label="Play video: GreenMetrics on YouTube"><img src="https://i.ytimg.com/vi/cpP-AxrhGnA/hqdefault.jpg" alt=""><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div>
-      <p class="vcap"><a href="https://www.youtube.com/watch?v=cpP-AxrhGnA" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  <section class="sec gx-chan" id="channel" aria-label="From the channel">
+    <div class="gx-head"><h2>From the channel</h2><a href="https://www.youtube.com/@GreenMetrics100" target="_blank" rel="noopener">Visit the channel &rarr;</a></div>
+    <!-- To label each video with its title, change the text of its "Watch on YouTube" link. -->
+    <div class="gx-marq" id="gxMarq" role="region" aria-label="Videos from the GreenMetrics channel. Scrolls automatically; use the buttons or swipe to move." tabindex="0">
+      <div class="gx-marq-track"><div class="gx-vcard"><div class="gx-vid"><button class="gx-vplay" type="button" data-yt="SVetNKQB8DA" data-start="2" aria-label="Play video from the GreenMetrics channel"><img src="https://i.ytimg.com/vi/SVetNKQB8DA/hqdefault.jpg" alt="" loading="lazy"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p class="gx-vcap"><a href="https://www.youtube.com/watch?v=SVetNKQB8DA&amp;t=2s" target="_blank" rel="noopener">Watch on YouTube</a></p></div><div class="gx-vcard"><div class="gx-vid"><button class="gx-vplay" type="button" data-yt="urWagJhYK3c" aria-label="Play video from the GreenMetrics channel"><img src="https://i.ytimg.com/vi/urWagJhYK3c/hqdefault.jpg" alt="" loading="lazy"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p class="gx-vcap"><a href="https://www.youtube.com/watch?v=urWagJhYK3c" target="_blank" rel="noopener">Watch on YouTube</a></p></div><div class="gx-vcard"><div class="gx-vid"><button class="gx-vplay" type="button" data-yt="6SmeDbgeSOs" data-start="2" aria-label="Play video from the GreenMetrics channel"><img src="https://i.ytimg.com/vi/6SmeDbgeSOs/hqdefault.jpg" alt="" loading="lazy"><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p class="gx-vcap"><a href="https://www.youtube.com/watch?v=6SmeDbgeSOs&amp;t=2s" target="_blank" rel="noopener">Watch on YouTube</a></p></div></div>
     </div>
-    <div>
-      <!-- To show the video's real title, edit the aria-label below and the link text under the player -->
-      <div class="vid"><button class="vid-play" type="button" data-yt="urWagJhYK3c" aria-label="Play video: latest video from the GreenMetrics channel"><img src="https://i.ytimg.com/vi/urWagJhYK3c/hqdefault.jpg" alt=""><span class="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div>
-      <p class="vcap"><a href="https://www.youtube.com/watch?v=urWagJhYK3c" target="_blank" rel="noopener">Watch on YouTube</a> &middot; <a href="https://www.youtube.com/@GreenMetrics100" target="_blank" rel="noopener">Visit the channel</a></p>
-    </div>
-  </div>
+    <div class="gx-ctl"><button type="button" class="gx-prev" aria-label="Previous">&lsaquo;</button><button type="button" class="gx-pp" aria-label="Pause" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="gx-next" aria-label="Next">&rsaquo;</button></div>
+  </section>
 
   <footer>
     <div class="brand">GreenMetrics</div>
@@ -748,27 +679,7 @@ if(!rm&&'IntersectionObserver' in window){
 })();
 
 </script>
-<script>
-(function(){
- var v=document.querySelector('.vid iframe'); if(!v||!('IntersectionObserver' in window))return;
- new IntersectionObserver(function(es){document.body.classList.toggle('video-on',es[0].isIntersecting)},{threshold:.2}).observe(v);
-})();
-</script>
-<script>
-(function(){
- document.querySelectorAll('.vid-play').forEach(function(b){
- b.addEventListener('click',function(){
-  var f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-  f.title='GreenMetrics on YouTube';
-  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-  f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
-  b.parentNode.replaceChild(f,b);
-  document.body.classList.add('playing');
- });
-});
-})();
-</script>
+<script src="assets/gm-home.js" defer></script>
 <script src="assets/gm-fx.js" defer></script>
 </body>
 </html>
