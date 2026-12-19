@@ -61,24 +61,37 @@
 
   /* ---------------- revolving door ---------------- */
   function door(root) {
-    var stage = $('.gx-stage', root), ring = $('.gx-ring', root), faces = $$('.gx-face', ring), n = faces.length, idx = 0, dots = [];
-    var dotBox = $('.gx-dots', root);
+    var stage = $('.gx-stage', root), ring = $('.gx-ring', root), faces = $$('.gx-face', ring), n = faces.length, idx = 0, dots = [], step = 360 / n;
+    var dotBox = $('.gx-dots', root), barEl = $('.gx-door-bar', root);
+    var floor = d.createElement('div'); floor.className = 'gx-floor'; floor.setAttribute('aria-hidden', 'true'); stage.insertBefore(floor, ring);
+    var nameEl = d.createElement('div'); nameEl.className = 'gx-name'; nameEl.setAttribute('aria-hidden', 'true'); stage.appendChild(nameEl);
+    var cnt = d.createElement('span'); cnt.className = 'gx-count'; cnt.setAttribute('aria-hidden', 'true'); barEl.insertBefore(cnt, $('.gx-ctl', barEl));
+    function pad(v) { return (v < 10 ? '0' : '') + v; }
     faces.forEach(function (f, k) {
-      f.style.setProperty('--i', k);
+      f.style.setProperty('--i', k); f.draggable = false;
+      var badge = d.createElement('span'); badge.className = 'gx-badge'; badge.textContent = pad(k + 1); $('.gx-face-img', f).appendChild(badge);
       var b = d.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show ' + ($('b', f) ? $('b', f).textContent : 'tool ' + (k + 1)));
       b.addEventListener('click', function () { var cur = mod(idx, n); go(idx + (k - cur)); pl.restart(); }); dotBox.appendChild(b); dots.push(b);
     });
     function size() {
       var w = stage.clientWidth, h = stage.clientHeight;
-      var W = Math.max(230, Math.min(320, w * .62)), H = Math.max(280, Math.min(360, h - 36));
+      var W = Math.max(230, Math.min(320, w * .62)), H = Math.max(270, Math.min(350, h - 84));
       var R = (W / 2) / Math.tan(Math.PI / n) + 6;
-      ring.style.setProperty('--w', W + 'px'); ring.style.setProperty('--h', H + 'px'); ring.style.setProperty('--r', R + 'px'); ring.style.setProperty('--step', (360 / n) + 'deg');
+      ring.style.setProperty('--w', W + 'px'); ring.style.setProperty('--h', H + 'px'); ring.style.setProperty('--r', R + 'px'); ring.style.setProperty('--step', step + 'deg');
+      root.style.setProperty('--H', H + 'px');
+    }
+    function setRot(deg) { ring.style.setProperty('--rot', deg + 'deg'); root.style.setProperty('--rot', deg + 'deg'); }
+    function setFront(cur) {
+      faces.forEach(function (f, j) {
+        var on = j === cur; f.classList.toggle('front', on); f.tabIndex = on ? 0 : -1; f.setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (!on) { f.style.removeProperty('--rx'); f.style.removeProperty('--ry'); }
+      });
+      nameEl.textContent = $('b', faces[cur]) ? $('b', faces[cur]).textContent : '';
     }
     function go(k) {
-      idx = k; var cur = mod(idx, n);
-      ring.style.setProperty('--rot', (-idx * 360 / n) + 'deg');
-      faces.forEach(function (f, j) { var on = j === cur; f.classList.toggle('front', on); f.tabIndex = on ? 0 : -1; f.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+      idx = k; var cur = mod(idx, n); setRot(-idx * step); setFront(cur);
       dots.forEach(function (b, j) { b.classList.toggle('on', j === cur); });
+      cnt.textContent = pad(cur + 1) + ' / ' + pad(n);
     }
     size(); if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage); else addEventListener('resize', size);
     var pl = player(root, function () { go(idx + 1); }, 4200, $('.gx-pp', root));
@@ -87,7 +100,29 @@
     root.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); }
     });
-    swipe(root, function () { go(idx + 1); }, function () { go(idx - 1); });
+
+    /* drag to spin: the door follows the pointer, then settles on the nearest card with a little momentum */
+    var drag = null, moved = false, justDragged = false;
+    root.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || e.target.closest('.gx-ctl,.gx-dots')) return;
+      drag = { x: e.clientX, base: -idx * step, last: e.clientX, lt: performance.now(), v: 0 }; moved = false;
+    });
+    addEventListener('pointermove', function (e) {
+      if (!drag) return; var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; root.classList.add('is-drag'); }
+      if (!moved) return;
+      var now = performance.now(); drag.v = (e.clientX - drag.last) / Math.max(1, now - drag.lt); drag.last = e.clientX; drag.lt = now;
+      var rot = drag.base + dx * .3; setRot(rot); setFront(mod(Math.round(-rot / step), n));
+    });
+    function release() {
+      if (!drag) return; var dr = drag; drag = null; if (!moved) return;
+      root.classList.remove('is-drag'); justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+      var rot = parseFloat(root.style.getPropertyValue('--rot')) || 0;
+      go(Math.round(-(rot + dr.v * 70) / step)); pl.restart();
+    }
+    addEventListener('pointerup', release); addEventListener('pointercancel', release);
+    root.addEventListener('click', function (e) { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+
     /* click a side card to bring it to the front */
     faces.forEach(function (f, k) {
       f.addEventListener('click', function (e) {
@@ -95,20 +130,25 @@
         e.preventDefault(); var cur = mod(idx, n), diff = mod(k - cur + n / 2, n) - n / 2; go(idx + diff); pl.restart();
       });
     });
-    /* mouse parallax: the door tilts its viewpoint toward the pointer */
+
+    /* pointer effects: parallax viewpoint, plus the front card tilts and catches the light */
     if (!rm) {
       root.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'touch') return; var r = root.getBoundingClientRect();
+        if (e.pointerType === 'touch' || drag) return; var r = root.getBoundingClientRect();
         root.style.setProperty('--ox', (((e.clientX - r.left) / r.width - .5) * 90).toFixed(1) + 'px');
         root.style.setProperty('--oy', (((e.clientY - r.top) / r.height - .5) * 40).toFixed(1) + 'px');
+        var f = faces[mod(idx, n)], fr = f.getBoundingClientRect();
+        if (e.clientX > fr.left && e.clientX < fr.right && e.clientY > fr.top && e.clientY < fr.bottom) {
+          var fx = (e.clientX - fr.left) / fr.width - .5, fy = (e.clientY - fr.top) / fr.height - .5;
+          f.style.setProperty('--ry', (fx * 12).toFixed(1) + 'deg'); f.style.setProperty('--rx', (-fy * 9).toFixed(1) + 'deg');
+          f.style.setProperty('--gx', ((fx + .5) * 100).toFixed(0) + '%'); f.style.setProperty('--gy', ((fy + .5) * 100).toFixed(0) + '%');
+        } else { f.style.removeProperty('--rx'); f.style.removeProperty('--ry'); }
       });
-      root.addEventListener('pointerleave', function () { root.style.setProperty('--ox', '0px'); root.style.setProperty('--oy', '0px'); });
+      root.addEventListener('pointerleave', function () {
+        root.style.setProperty('--ox', '0px'); root.style.setProperty('--oy', '0px');
+        faces.forEach(function (f) { f.style.removeProperty('--rx'); f.style.removeProperty('--ry'); });
+      });
     }
-    /* slide counter + autoplay progress state */
-    var cnt = d.createElement('span'); cnt.className = 'gx-count'; cnt.setAttribute('aria-hidden', 'true');
-    var barEl = $('.gx-door-bar', root); barEl.insertBefore(cnt, $('.gx-ctl', barEl));
-    function pad(v) { return (v < 10 ? '0' : '') + v; }
-    var baseGo = go; go = function (k) { baseGo(k); cnt.textContent = pad(mod(k, n) + 1) + ' / ' + pad(n); };
     root.addEventListener('mouseenter', function () { root.classList.add('is-hov'); });
     root.addEventListener('mouseleave', function () { root.classList.remove('is-hov'); });
     $('.gx-pp', root).addEventListener('click', function () { root.classList.toggle('is-held'); });

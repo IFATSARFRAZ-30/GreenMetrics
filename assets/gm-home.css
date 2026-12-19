@@ -96,3 +96,31 @@
 .gx-count{margin-left:auto;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--stamp,#2f8a4f)}
 .gx-door-bar .gx-dots{margin-right:0}
 @media(prefers-reduced-motion:reduce){.gx-door .gx-dots button.on::after{animation:none;transform:scaleX(1)}.gx-face,.gx-face-img img{transition:none}}
+
+/* ---------- revolving door v3: drag-to-spin, tilt, floor ring ---------- */
+.gx-door{min-height:470px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;background:
+  radial-gradient(circle at 12% 18%,rgba(168,220,192,.35) 0,transparent 32%),
+  radial-gradient(circle at 90% 80%,rgba(242,193,78,.16) 0,transparent 30%),
+  radial-gradient(rgba(15,61,46,.09) 1px,transparent 1.4px) 0 0/18px 18px,
+  radial-gradient(120% 90% at 50% 38%,#f1f8f3 0%,#fbfdfb 55%,#fff 100%)}
+.gx-door.is-drag{cursor:grabbing}
+.gx-door::before{display:none}
+.gx-door img{-webkit-user-drag:none;user-select:none}
+.gx-ring{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.gx-door.is-drag .gx-ring,.gx-door.is-drag .gx-floor{transition:none}
+.gx-face{transform:rotateY(calc(var(--i)*var(--step,72deg))) translateZ(var(--r,200px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.gx-face.front{transition:opacity .6s,filter .6s,transform .18s ease-out,box-shadow .5s}
+.gx-face.front:hover{transform:rotateY(calc(var(--i)*var(--step,72deg))) translateZ(calc(var(--r,200px) + 22px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.gx-face::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.7),rgba(255,255,255,0) 55%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
+.gx-face.front:hover::after{opacity:1}
+.gx-badge{position:absolute;left:10px;top:10px;z-index:2;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#0f3d2e;background:rgba(255,255,255,.88);padding:3px 8px;border-radius:99px;backdrop-filter:blur(4px)}
+.gx-floor{position:absolute;left:50%;top:calc(50% + var(--H,320px)/2 - 12px);width:min(92%,600px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  transform:translateX(-50%) translateY(-50%) rotateX(76deg) rotate(var(--rot,0deg));transition:transform 1.1s cubic-bezier(.2,.8,.2,1);
+  background:radial-gradient(circle,rgba(63,168,99,.20) 0,rgba(63,168,99,.08) 42%,rgba(63,168,99,0) 62%),
+  repeating-conic-gradient(rgba(47,138,79,.6) 0 1deg,transparent 1deg 7.5deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 34%,transparent 35%,transparent 55%,#000 56%,#000 60%,transparent 61%);
+  mask:radial-gradient(circle,#000 0,#000 34%,transparent 35%,transparent 55%,#000 56%,#000 60%,transparent 61%)}
+.gx-name{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;max-width:86%;text-align:center;font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#2f8a4f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-stage{inset:0 0 50px 0}
+@media(prefers-reduced-motion:reduce){.gx-ring,.gx-floor{transition:none}}
+.gx-name{background:rgba(255,255,255,.92);padding:4px 12px;border-radius:99px;border:1px solid var(--line,#b6cdbb);bottom:8px}

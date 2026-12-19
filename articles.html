@@ -494,6 +494,7 @@ html body.rd td textarea{min-height:64px}
 
 </style>
 <link rel="stylesheet" href="assets/gm-fx.css">
+<link rel="stylesheet" href="assets/gm-videos.css">
 </head>
 <body class="articles-list rd">
 <div class="sheet">
@@ -508,31 +509,10 @@ html body.rd td textarea{min-height:64px}
     <a href="contact.html">Contact</a>
   </nav>
 
-  <div class="hh hh-solo hh-mini" aria-label="What to expect">
-    <div class="hh-car" role="region" aria-roledescription="carousel" aria-label="What to expect on this page" tabindex="0">
-      <a class="hh-slide" href="https://www.youtube.com/@GreenMetrics100" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy"><span class="hh-kind k-video">Videos</span><b>Videos from the GreenMetrics channel</b><small>Watch the latest video, and subscribe so you don't miss the next one.</small><span class="hh-go">Visit the channel <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/video-channel.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" href="#articles" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy"><span class="hh-kind">On the way</span><b>More articles are on the way</b><small>CSRD, GRI, IFRS S1/S2, and assurance, explained in plain language.</small><span class="hh-go">Browse the articles <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/art-gri-ifrs.svg" alt="" width="800" height="500"></span>
-      </a>
-      <a class="hh-slide" href="tools-guides.html#free-tools" aria-hidden="true" tabindex="-1">
-        <span class="hh-copy"><span class="hh-kind k-tool">Free tools</span><b>While you wait: free tools</b><small>Checklists and worksheets you can use today.</small><span class="hh-go">Browse free tools <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/tool-cbam.svg" alt="" width="800" height="500"></span>
-      </a>
-      <div class="hh-bar">
-        <div class="hh-dots" role="group" aria-label="Choose a slide"></div>
-        <span class="hh-count" aria-hidden="true">01 / 03</span>
-        <div class="hh-ctl"><button type="button" class="hh-prev" aria-label="Previous slide">&lsaquo;</button><button type="button" class="hh-pp" aria-label="Pause slideshow" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="hh-next" aria-label="Next slide">&rsaquo;</button></div>
-      </div>
-    </div>
-  </div>
+  <section id="videos" aria-label="Videos from the GreenMetrics channel"><noscript><p style="padding:24px"><a href="https://www.youtube.com/@GreenMetrics100">Watch our videos on YouTube</a></p></noscript></section>
 
   <nav class="pg-jump pg-jump-bar" aria-label="On this page"><span class="pg-jump-lbl">Jump to</span>
     <a href="#articles">Articles <i>&darr;</i></a>
-    <a href="#videos">Videos <i>&darr;</i></a>
     <a href="tools-guides.html#free-tools">Free tools <i>&rarr;</i></a>
   </nav>
   <div class="sec-head" id="articles"><h2>Articles</h2><p>Written explainers on sustainability reporting and assurance.</p></div>
@@ -556,17 +536,6 @@ html body.rd td textarea{min-height:64px}
     <a class="ins-card" href="articles/ai-esg-disclosure-assurance.html">
       <span class="ins-img"><img src="images/art-ai-esg.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">AI &amp; assurance</span><h3>AI in ESG Disclosure and Assurance</h3><p>How AI is used across the disclosure lifecycle, and what CSRD, ISSB, and California now require.</p><span class="go">Read the article &rarr;</span></span>
-    </a>
-  </section>
-  <div class="sec-head" id="videos"><h2>Videos</h2><p>From the GreenMetrics YouTube channel.</p></div>
-  <section class="ins-tl" aria-label="Videos">
-    <a class="ins-card" href="https://www.youtube.com/watch?v=cpP-AxrhGnA" target="_blank" rel="noopener">
-      <span class="ins-img"><img src="images/video-channel.svg" alt="" width="800" height="500" loading="lazy"></span>
-      <span class="ins-body"><span class="ins-meta">Video &middot; Latest</span><h3>From the GreenMetrics channel</h3><p>Watch the latest video on YouTube, and subscribe so you don't miss the next one.</p><span class="go">Watch on YouTube &rarr;</span></span>
-    </a>
-    <a class="ins-card" href="https://www.youtube.com/@GreenMetrics100" target="_blank" rel="noopener">
-      <span class="ins-img"><img src="images/video-channel.svg" alt="" width="800" height="500" loading="lazy"></span>
-      <span class="ins-body"><span class="ins-meta">YouTube channel</span><h3>Subscribe to the channel</h3><p>New videos on sustainability reporting and assurance are added over time.</p><span class="go">Visit the channel &rarr;</span></span>
     </a>
   </section>
 
@@ -677,6 +646,7 @@ if(!rm&&'IntersectionObserver' in window){
 })();
 
 </script>
+<script src="assets/gm-videos.js" defer></script>
 <script src="assets/gm-fx.js" defer></script>
 </body>
 </html>
