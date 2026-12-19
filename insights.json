@@ -1,5 +1,72 @@
 [
   {
+    "slug": "california-carb-2027-reporting-relief",
+    "date": "2026-12-08",
+    "tag": "World · US",
+    "title": "California regulator eases the way for 2027 emissions reporting",
+    "summary": "CARB's December notice lets covered companies report Scope 1 and 2 using data they already had, without third-party assurance.",
+    "paras": [
+      "On 8 December 2026 California's Air Resources Board (CARB) issued an enforcement notice for the 2027 reporting cycle under SB 253. Companies can report prior-year Scope 1 and Scope 2 emissions using the information they had, or were already collecting, as of 8 December 2026. Third-party assurance is not required for this cycle.",
+      "A company that had no Scope 1 or 2 information and was not collecting it can instead file a statement of nonreporting on its letterhead. CARB says it will not pursue enforcement for incomplete reporting where a company made a good-faith effort to keep relevant data. The notice also says CARB is not enforcing Scope 3 or SB 261 reporting after the Ninth Circuit's decision of 9 November 2026, and the 2027 deadline itself is still to be set.",
+      "The notice is an exercise of enforcement discretion, not a change to the law. Suppliers to California-covered customers should still expect requests for Scope 1 and 2 figures that they can support with evidence."
+    ],
+    "source": ["Cooley, 14 December 2026", "https://www.cooley.com/news/insight/2026/2026-12-14-carb-extends-sb-253-reporting-flexibility-to-2027"]
+  },
+  {
+    "slug": "gri-issb-global-reporting-system",
+    "date": "2026-12-03",
+    "tag": "World · GRI",
+    "title": "GRI proposes a global reporting system built on both GRI and ISSB",
+    "summary": "GRI has urged countries to combine impact reporting under the GRI Standards with financial disclosures under the ISSB Standards.",
+    "paras": [
+      "On 3 December 2026 the Global Reporting Initiative called on countries to build their reporting rules on a \"GRI+ISSB\" template. It describes two complementary elements: impact reporting under the GRI Standards, and financial disclosures under the ISSB Standards.",
+      "GRI notes that 75% of GRI reporters already disclose financially material sustainability information as well. It asks regulators to recognise both kinds of disclosure and existing corporate practice, and to work toward a streamlined global system.",
+      "For companies, the practical point is that the two frameworks answer different questions and are increasingly expected together. Our one-page comparison sets out how they differ."
+    ],
+    "link": ["../articles/gri-vs-ifrs-s1-s2.html", "Read: GRI vs IFRS S1/S2"],
+    "source": ["GRI, 3 December 2026", "https://www.globalreporting.org/news/news-center/one-global-reporting-system-two-complementary-elements/"]
+  },
+  {
+    "slug": "eu-cbam-downstream-extension",
+    "date": "2026-12-01",
+    "tag": "World · EU",
+    "title": "EU agrees to extend its carbon border tax to 417 more steel and aluminium goods",
+    "summary": "A provisional deal brings downstream products such as screws, tubes and car parts into CBAM from 1 January 2028.",
+    "paras": [
+      "In early December 2026 the Council and Parliament reached a provisional agreement to extend CBAM to 417 downstream steel and aluminium goods, including screws, bolts, wire, tubes, radiators and car parts. The new products are covered from 1 January 2028. The Commission expects covered imports to rise from about €111 billion to €265 billion a year.",
+      "Goods sold at a distance are also caught: from 1 July 2028 certificates must be surrendered for these sales regardless of value, with the seller responsible. The deal brings pre-consumer aluminium scrap into scope and lets the Commission impose default emission values where circumvention is a risk. It still needs formal adoption, and the final product list and secondary legislation, including default values, are still to come.",
+      "Manufacturers outside the EU that make metal-intensive goods should map which of their products fall on the new list and start collecting reliable emissions data from their suppliers. Our CBAM / CSRD readiness checklist covers the first steps."
+    ],
+    "link": ["../tools/cbam-csrd-checklist.html", "Open the readiness checklist"],
+    "source": ["Akin, December 2026", "https://www.akingump.com/en/insights/alerts/eu-agrees-to-extend-cbam-to-417-downstream-steel-and-aluminium-products"]
+  },
+  {
+    "slug": "cop31-antalya-outcome",
+    "date": "2026-11-22",
+    "tag": "World · UN",
+    "title": "COP31 closes in Antalya without a political pact",
+    "summary": "The UN climate talks ended with no cover decision, though separate decisions on carbon markets and adaptation were adopted.",
+    "paras": [
+      "COP31 closed on 22 November 2026 in Antalya, nearly 50 hours after its scheduled end. The proposed \"Antalya pact\" was rejected by at least 32 countries in the closing plenary. The EU said it would not endorse a text that left out any mention of fossil fuels.",
+      "Several separate decisions were adopted. They include agreements under Articles 6.2 and 6.4 on carbon markets, a text on the global goal on adaptation, and a climate finance work programme that runs to 2028. The Article 6.2 decision only takes note of a technical review that found 543 inconsistencies across 16 national reports, 115 of them significant.",
+      "For companies that report on carbon credits or offsets, those review findings are a reminder to keep clear documentation for any claim that relies on them."
+    ],
+    "source": ["Carbon Brief, November 2026", "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"]
+  },
+  {
+    "slug": "eu-sfdr-provisional-deal",
+    "date": "2026-11-19",
+    "tag": "World · EU",
+    "title": "EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9",
+    "summary": "A provisional deal creates three fund categories, each with a 70% investment test, and drops entity-level adverse impact disclosures.",
+    "paras": [
+      "On 19 November 2026 the Council and Parliament reached a provisional agreement to revise the Sustainable Finance Disclosure Regulation. Article 8 and Article 9 products are replaced by three categories: Transition, ESG Basics and Sustainable. At least 70% of a product's investments must meet the criteria of its category.",
+      "Entity-level principal adverse impact disclosures are dropped, which the Commission says avoids overlap with CSRD. The definition of \"sustainable investment\" and the do no significant harm principle are also removed. Funds sold only to professional clients may opt out of categorisation, but still face limits on sustainability-related names and marketing.",
+      "The deal needs formal approval from both institutions, and Gibson Dunn expects the new rules not to apply before 2029. Until then the current SFDR continues to apply."
+    ],
+    "source": ["Lovguiden, on the Council announcement of 19 November 2026", "https://www.lovguiden.dk/en/det-offentlige/raadet-for-den-europaeiske-union/2026-11-19-eu-deal-on-revised-sfdr-rules-for-sustainable-funds-and-financial-products"]
+  },
+  {
     "slug": "uk-fca-esg-ratings-rules",
     "date": "2026-11-03",
     "tag": "World · UK",
