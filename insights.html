@@ -331,17 +331,6 @@ html body:not(.home) .contact-card .carrow{font-size:13px;margin-top:auto;paddin
 @media(max-width:1100px){html body:not(.home) .contact-body .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){html body:not(.home) .contact-body .contact-grid{grid-template-columns:1fr}}
 
-/* ---------- paid ---------- */
-html body:not(.home) .hero.hero-tall{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.paid-icon{width:84px;height:84px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink);display:grid;place-items:center;margin:0 auto 22px}
-.paid-icon svg{width:38px;height:38px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.soon-chip{display:inline-block;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#a8dcc0;padding:6px 14px;margin-bottom:20px}
-html body:not(.home) .paid-free{background:var(--mint)}
-html body:not(.home) .paid-free h2{font:600 28px 'Fraunces',serif;text-align:center;margin:0 0 6px;color:var(--ink)}
-html body:not(.home) section.paid-free p.sub{text-align:center;font-size:18px !important;color:var(--ink-soft);margin:0 auto 26px !important;max-width:none !important}
-.paid-free .tri{max-width:1300px;margin:0 auto}
-.paid-free .c b{font-size:21px}
-.paid-free .c small{font-size:16.5px}
 
 /* ---------- services ---------- */
 .svc-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -546,27 +535,22 @@ html body.rd td textarea{min-height:64px}
     <a href="contact.html">Contact</a>
   </nav>
 
-  <div class="hh hh-solo hh-mini" aria-label="Latest insights">
+  <div class="hh hh-solo hh-mini hh-noimg" aria-label="Latest insights">
     <div class="hh-car" role="region" aria-roledescription="carousel" aria-label="Latest insights" tabindex="0">
       <a class="hh-slide" href="insights/california-carb-2027-reporting-relief.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy"><span class="hh-kind">World</span><b>California regulator eases the way for 2027 emissions reporting</b><small>CARB&#x27;s December notice lets covered companies report Scope 1 and 2 using data they already had, without third-party assurance.</small><span class="hh-go">Read the full news <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/ins-california-carb-2027-reporting-relief.svg" alt="" width="800" height="500"></span>
       </a>
       <a class="hh-slide" href="insights/gri-issb-global-reporting-system.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy"><span class="hh-kind">World</span><b>GRI proposes a global reporting system built on both GRI and ISSB</b><small>GRI has urged countries to combine impact reporting under the GRI Standards with financial disclosures under the ISSB Standards.</small><span class="hh-go">Read the full news <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/ins-gri-issb-global-reporting-system.svg" alt="" width="800" height="500"></span>
       </a>
       <a class="hh-slide" href="insights/eu-cbam-downstream-extension.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy"><span class="hh-kind">World</span><b>EU agrees to extend its carbon border tax to 417 more steel and aluminium goods</b><small>A provisional deal brings downstream products such as screws, tubes and car parts into CBAM from 1 January 2028.</small><span class="hh-go">Read the full news <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/ins-eu-cbam-downstream-extension.svg" alt="" width="800" height="500"></span>
       </a>
       <a class="hh-slide" href="insights/cop31-antalya-outcome.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy"><span class="hh-kind">World</span><b>COP31 closes in Antalya without a political pact</b><small>The UN climate talks ended with no cover decision, though separate decisions on carbon markets and adaptation were adopted.</small><span class="hh-go">Read the full news <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/ins-cop31-antalya-outcome.svg" alt="" width="800" height="500"></span>
       </a>
       <a class="hh-slide" href="insights/eu-sfdr-provisional-deal.html" aria-hidden="true" tabindex="-1">
         <span class="hh-copy"><span class="hh-kind">World</span><b>EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9</b><small>A provisional deal creates three fund categories, each with a 70% investment test, and drops entity-level adverse impact disclosures.</small><span class="hh-go">Read the full news <i>&rarr;</i></span></span>
-        <span class="hh-img"><img src="images/ins-eu-sfdr-provisional-deal.svg" alt="" width="800" height="500"></span>
       </a>
       <div class="hh-bar">
         <div class="hh-dots" role="group" aria-label="Choose a slide"></div>
@@ -578,67 +562,54 @@ html body.rd td textarea{min-height:64px}
 
   <section class="ins-tl" aria-label="Insights timeline">
     <a class="ins-card" href="insights/california-carb-2027-reporting-relief.html">
-      <span class="ins-img"><img src="images/ins-california-carb-2027-reporting-relief.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">8 Dec 2026 &middot; World · US</span>
       <h2>California regulator eases the way for 2027 emissions reporting</h2><p>CARB&#x27;s December notice lets covered companies report Scope 1 and 2 using data they already had, without third-party assurance.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/gri-issb-global-reporting-system.html">
-      <span class="ins-img"><img src="images/ins-gri-issb-global-reporting-system.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">3 Dec 2026 &middot; World · GRI</span>
       <h2>GRI proposes a global reporting system built on both GRI and ISSB</h2><p>GRI has urged countries to combine impact reporting under the GRI Standards with financial disclosures under the ISSB Standards.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/eu-cbam-downstream-extension.html">
-      <span class="ins-img"><img src="images/ins-eu-cbam-downstream-extension.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">1 Dec 2026 &middot; World · EU</span>
       <h2>EU agrees to extend its carbon border tax to 417 more steel and aluminium goods</h2><p>A provisional deal brings downstream products such as screws, tubes and car parts into CBAM from 1 January 2028.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/cop31-antalya-outcome.html">
-      <span class="ins-img"><img src="images/ins-cop31-antalya-outcome.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">22 Nov 2026 &middot; World · UN</span>
       <h2>COP31 closes in Antalya without a political pact</h2><p>The UN climate talks ended with no cover decision, though separate decisions on carbon markets and adaptation were adopted.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/eu-sfdr-provisional-deal.html">
-      <span class="ins-img"><img src="images/ins-eu-sfdr-provisional-deal.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">19 Nov 2026 &middot; World · EU</span>
       <h2>EU agrees a new sustainable-funds regime to replace SFDR Articles 8 and 9</h2><p>A provisional deal creates three fund categories, each with a 70% investment test, and drops entity-level adverse impact disclosures.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/uk-fca-esg-ratings-rules.html">
-      <span class="ins-img"><img src="images/ins-uk-fca-esg-ratings-rules.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">3 Nov 2026 &middot; World · UK</span>
       <h2>UK finalises rules to regulate ESG ratings providers</h2><p>The FCA has published final rules bringing ESG ratings providers inside its regulatory perimeter.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/uk-cbam-default-values.html">
-      <span class="ins-img"><img src="images/ins-uk-cbam-default-values.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">16 Oct 2026 &middot; World · UK</span>
       <h2>UK publishes default values and rates for its carbon border tax</h2><p>HMRC and HM Treasury have published default emissions values and rates to support the UK CBAM.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/california-sb-253-first-reports.html">
-      <span class="ins-img"><img src="images/ins-california-sb-253-first-reports.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">12 Oct 2026 &middot; World · US</span>
       <h2>California approves first-year rules for corporate emissions reporting</h2><p>The first SB 253 regulation was approved, with first Scope 1 and 2 reports due 10 November 2026.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/issb-nature-related-disclosures.html">
-      <span class="ins-img"><img src="images/ins-issb-nature-related-disclosures.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">Oct 2026 &middot; World · ISSB</span>
       <h2>ISSB consults on nature-related disclosure proposals</h2><p>The ISSB has opened a consultation on proposals for nature-related disclosures.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/eu-csrd-omnibus-final.html">
-      <span class="ins-img"><img src="images/ins-eu-csrd-omnibus-final.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">22 Sep 2026 &middot; World · EU</span>
       <h2>EU finalises a much smaller CSRD after the Omnibus I package</h2><p>CSRD now applies to companies with over 1,000 employees and €450m turnover, with far fewer ESRS datapoints.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/secp-esg-fund-rules.html">
-      <span class="ins-img"><img src="images/ins-secp-esg-fund-rules.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">19 Aug 2026 &middot; Pakistan · SECP</span>
       <h2>SECP rules for ESG-labelled mutual funds take effect</h2><p>Funds that use the ESG label must now hold at least half of net assets in ESG-aligned investments.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/psx-sustainability-index.html">
-      <span class="ins-img"><img src="images/ins-psx-sustainability-index.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">6 Jul 2026 &middot; Pakistan · PSX</span>
       <h2>PSX proposes a Sustainability Index for listed companies</h2><p>A concept paper sets out an ESG benchmark with sector-specific weights.</p><span class="go">Read the full news &rarr;</span></span>
     </a>
     <a class="ins-card" href="insights/asia-mandatory-reporting.html">
-      <span class="ins-img"><img src="images/ins-asia-mandatory-reporting.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">12 Apr 2026 &middot; Asia</span>
       <h2>Where sustainability reporting is already mandatory in Asia</h2><p>Hong Kong, Singapore, Malaysia, India and Japan each have their own timeline.</p><span class="go">Read the full news &rarr;</span></span>
     </a>

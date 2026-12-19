@@ -2,7 +2,7 @@
 """Regenerates the Insights section from insights.json.
 
 Run:  python3 build_insights.py
-Writes: insights.html, insights/<slug>.html, images/ins-<slug>.svg,
+Writes: insights.html, insights/<slug>.html (news items carry no images),
         and the scrolling feed on the homepage (between the INS markers).
 To add news: add an item to the top of insights.json and run this again.
 """
@@ -33,14 +33,11 @@ def svg(i, tag):
 </svg>'''
 
 
-for i, it in enumerate(items):
-    (root / "images" / f"ins-{it['slug']}.svg").write_text(svg(i, it["tag"]), encoding="utf-8")
 
 # ---------- homepage feed ----------
 def feed_item(it, dup):
     attrs = ' aria-hidden="true" tabindex="-1"' if dup else ""
     return (f'<a class="ins-row" href="insights/{it["slug"]}.html"{attrs}>'
-            f'<img src="images/ins-{it["slug"]}.svg" alt="" width="800" height="500" loading="lazy">'
             f'<span><small>{nice(it["date"])} &middot; {E(it["tag"])}</small><b>{E(it["title"])}</b></span></a>')
 
 feed = "".join(feed_item(it, False) for it in items) + "".join(feed_item(it, True) for it in items)
@@ -108,7 +105,7 @@ def page(title, desc, p, body, js):
 
 
 def carousel(items_, label):
-    out = f'''  <div class="hh hh-solo hh-mini" aria-label="{label}">
+    out = f'''  <div class="hh hh-solo hh-mini hh-noimg" aria-label="{label}">
     <div class="hh-car" role="region" aria-roledescription="carousel" aria-label="{label}" tabindex="0">
 '''
     for it in items_:
@@ -116,7 +113,7 @@ def carousel(items_, label):
         out += (f'      <a class="hh-slide" href="insights/{it["slug"]}.html" aria-hidden="true" tabindex="-1">\n'
                 f'        <span class="hh-copy"><span class="hh-kind">{kind}</span><b>{E(it["title"])}</b><small>{E(it["summary"])}</small>'
                 f'<span class="hh-go">Read the full news <i>&rarr;</i></span></span>\n'
-                f'        <span class="hh-img"><img src="images/ins-{it["slug"]}.svg" alt="" width="800" height="500"></span>\n      </a>\n')
+                f'      </a>\n')
     out += f'''      <div class="hh-bar">
         <div class="hh-dots" role="group" aria-label="Choose a slide"></div>
         <span class="hh-count" aria-hidden="true">01 / {len(items_):02d}</span>
@@ -132,7 +129,6 @@ cards = ""
 for it in items:
     cards += f'''
     <a class="ins-card" href="insights/{it["slug"]}.html">
-      <span class="ins-img"><img src="images/ins-{it["slug"]}.svg" alt="" width="800" height="500" loading="lazy"></span>
       <span class="ins-body"><span class="ins-meta">{nice(it["date"])} &middot; {E(it["tag"])}</span>
       <h2>{E(it["title"])}</h2><p>{E(it["summary"])}</p><span class="go">Read the full news &rarr;</span></span>
     </a>'''
@@ -162,7 +158,6 @@ for i, it in enumerate(items):
   </header>
 
   <main>
-    <figure class="ins-fig"><img src="../images/ins-{it["slug"]}.svg" alt="" width="800" height="500"></figure>
     <section class="a-block">
 {paras}{link}{src}
     </section>
