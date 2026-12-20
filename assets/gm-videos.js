@@ -9,9 +9,8 @@
   var d = document, root = d.getElementById('videos'); if (!root) return;
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.className = 'vs'; root.innerHTML = '';
-  root.innerHTML = '<div class="vs-head"><h2>Videos from the GreenMetrics channel</h2><a href="' + CHANNEL + '" target="_blank" rel="noopener">Subscribe on YouTube &rarr;</a></div>' +
-    '<div class="vs-marq" tabindex="0" role="region" aria-label="Videos. Slides automatically; use the buttons, arrow keys or swipe to move."><div class="vs-track"></div></div>' +
-    '<div class="vs-ctl"><button type="button" class="vs-prev" aria-label="Previous">&lsaquo;</button><button type="button" class="vs-pp" aria-label="Pause" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="vs-next" aria-label="Next">&rsaquo;</button></div>';
+  root.innerHTML = '<div class="vs-marq" tabindex="0" role="region" aria-label="Videos. Slides automatically; use the buttons, arrow keys or swipe to move."><div class="vs-track"></div></div>' +
+    '<div class="vs-ctl"><a class="vs-sub" href="' + CHANNEL + '" target="_blank" rel="noopener">Subscribe on YouTube &rarr;</a><button type="button" class="vs-prev" aria-label="Previous">&lsaquo;</button><button type="button" class="vs-pp" aria-label="Pause" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="vs-next" aria-label="Next">&rsaquo;</button></div>';
   var marq = root.querySelector('.vs-marq'), track = root.querySelector('.vs-track');
   VIDEOS.forEach(function (v) {
     var c = d.createElement('div'); c.className = 'vs-card';
