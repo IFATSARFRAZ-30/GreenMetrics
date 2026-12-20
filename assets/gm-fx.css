@@ -470,3 +470,34 @@ html body.tools-list .hh-car:focus-visible,html body.tools-list .hh-slide:focus-
   html body.tools-list .hh-img img{inset:16px 24px 76px;width:calc(100% - 48px);height:calc(100% - 92px)}
   html body.tools-list .hh-copy{padding:26px 22px 18px}
 }
+
+/* ---- articles page: three-column card grid ---- */
+html body.articles-list section.ins-tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:none;margin:0;padding:24px var(--px,48px) 48px}
+html body.articles-list .ins-tl::before,html body.articles-list .ins-card::after{display:none}
+html body.articles-list .ins-card:nth-child(n){grid-column:auto;margin-top:0;align-self:stretch}
+html body.articles-list .ins-img{display:block;aspect-ratio:16/9;overflow:hidden;background:#0c3326}
+html body.articles-list .ins-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+html body.articles-list .ins-card:hover .ins-img img{transform:scale(1.05)}
+html body.articles-list .ins-body{flex:1;gap:8px;padding:16px 18px 18px}
+html body.articles-list .ins-body .go{margin-top:auto;padding-top:8px}
+@media(max-width:1000px){html body.articles-list section.ins-tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){html body.articles-list section.ins-tl{grid-template-columns:1fr}}
+
+/* ---- news page: very narrow carousel (no number panel), date sits above the title ---- */
+html body.insights-page .hh-car{min-height:268px}
+html body.insights-page .hh-slide{grid-template-columns:1fr}
+html body.insights-page .hh-copy{padding:18px clamp(22px,3.4vw,52px) 62px;gap:7px;justify-content:center}
+html body.insights-page .hh-copy b{font-size:clamp(20px,2.1vw,27px);max-width:none}
+html body.insights-page .hh-copy small{font-size:15px;line-height:1.5;max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body.insights-page .hh-date{font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--stamp,#2f8a4f)}
+html body.insights-page .hh-bar{padding:9px clamp(18px,3vw,48px)}
+html body.insights-page .hh-slide .hh-copy>*:nth-child(5){transition-delay:.52s}
+@media(max-width:700px){html body.insights-page .hh-car{min-height:330px}html body.insights-page .hh-copy{padding:18px 20px 66px}}
+
+/* ---- tools & guides: slim single-course banner ---- */
+html body.tools-list .hh-car{min-height:250px}
+html body.tools-list .hh-bar{display:none}
+html body.tools-list .hh-copy{padding:26px clamp(24px,4vw,64px);gap:10px}
+html body.tools-list .hh-copy b{font-size:clamp(22px,2.4vw,32px)}
+html body.tools-list .hh-img img{inset:18px clamp(24px,3vw,48px) 18px;width:calc(100% - 2*clamp(24px,3vw,48px));height:calc(100% - 36px)}
+@media(max-width:900px){html body.tools-list .hh-car{min-height:0}html body.tools-list .hh-slide{position:relative;grid-template-rows:auto 190px}html body.tools-list .hh-copy{padding:22px 20px 16px}html body.tools-list .hh-img img{inset:14px 24px 14px;width:calc(100% - 48px);height:calc(100% - 28px)}}

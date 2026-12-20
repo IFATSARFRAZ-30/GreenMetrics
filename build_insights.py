@@ -112,9 +112,8 @@ def carousel(items_, label):
         kind = E(it["tag"].split(" · ")[0])
         place = E(" · ".join(it["tag"].split(" · ")[1:]) or it["tag"])
         out += (f'      <a class="hh-slide" href="insights/{it["slug"]}.html" aria-hidden="true" tabindex="-1">\n'
-                f'        <span class="hh-copy"><span class="hh-kind">{kind}</span><b>{E(it["title"])}</b><small>{E(it["summary"])}</small>'
+                f'        <span class="hh-copy"><span class="hh-kind">{kind}</span><span class="hh-date">{nice(it["date"])} &middot; {place}</span><b>{E(it["title"])}</b><small>{E(it["summary"])}</small>'
                 f'<span class="hh-go">Read the full news <i>&rarr;</i></span></span>\n'
-                f'        <span class="hh-side" aria-hidden="true"><em>{n:02d}</em><b>{nice(it["date"])}</b><small>{place}</small></span>\n'
                 f'      </a>\n')
     out += f'''      <div class="hh-bar">
         <div class="hh-dots" role="group" aria-label="Choose a slide"></div>
