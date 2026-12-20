@@ -45,7 +45,7 @@
       b.addEventListener('click', function () { go(k); pl.restart(); }); dotBox.appendChild(b); dots.push(b);
     });
     function go(k) {
-      i = mod(k, n); track.style.transform = 'translateX(' + (-i * 100) + '%)';
+      i = mod(k, n); track.style.transform = 'translateY(' + (-i * 100) + '%)';
       slides.forEach(function (s, j) { s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); s.tabIndex = j === i ? 0 : -1; });
       dots.forEach(function (b, j) { b.classList.toggle('on', j === i); });
     }
@@ -53,9 +53,14 @@
     $('.gx-prev', root).addEventListener('click', function () { go(i - 1); pl.restart(); });
     $('.gx-next', root).addEventListener('click', function () { go(i + 1); pl.restart(); });
     root.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { go(i - 1); pl.restart(); e.preventDefault(); } if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { go(i + 1); pl.restart(); e.preventDefault(); }
     });
-    swipe(root, function () { go(i + 1); }, function () { go(i - 1); });
+    /* swipe up for the next item, down for the previous one */
+    var y0 = null, ym = false;
+    root.addEventListener('pointerdown', function (e) { if (e.target.closest('.gx-ctl,.gx-dots')) return; y0 = e.clientY; ym = false; });
+    root.addEventListener('pointermove', function (e) { if (y0 !== null && Math.abs(e.clientY - y0) > 12) ym = true; });
+    root.addEventListener('pointerup', function (e) { if (y0 === null) return; var dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 45) { go(i + (dy < 0 ? 1 : -1)); pl.restart(); } });
+    root.addEventListener('click', function (e) { if (ym) { e.preventDefault(); ym = false; } }, true);
     go(0);
   }
 

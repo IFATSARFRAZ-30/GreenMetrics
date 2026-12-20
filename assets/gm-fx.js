@@ -17,7 +17,9 @@
     try { servicesFilter(); } catch (e) {}
     try { countUp(); } catch (e) {}
     if (!rm) {
-      try { reveal(); } catch (e) {}
+      /* no entrance animation on Services, Articles and Insights, nor on phones (content shows straight away) */
+      var still = /\b(svc|articles-list|insights-page)\b/.test(d.body.className) || matchMedia('(max-width:900px)').matches;
+      if (!still) { try { reveal(); } catch (e) {} }
       try { headingUnderline(); } catch (e) {}
       try { spotlight(); } catch (e) {}
       try { scrollParallax(); } catch (e) {}
@@ -187,6 +189,7 @@
 
   /* ---------------------------------------------------------------- scroll reveal */
   function reveal() {
+    return; /* scroll-reveal animation switched off: content shows straight away on every device */
     if (!('IntersectionObserver' in window)) return;
     var sel = [
       '.sheet>section', '.sheet>.sec', '.sheet>.cta-block', '.sheet>.dl-bar', '.sheet>.linkedin-block', '.sheet>.content', '.sheet>.byline',

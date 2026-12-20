@@ -48,3 +48,12 @@
 .tg-item .go{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--stamp,#2f8a4f);margin-top:2px}
 @media(max-width:980px){.tg-split{grid-template-columns:1fr}.tg-col+.tg-col{border-left:0;border-top:2px solid var(--ink,#0f3d2e)}}
 @media(max-width:520px){.tg-item{grid-template-columns:96px minmax(0,1fr);gap:12px}.tg-item h3{font-size:17px}}
+
+/* wheel: Templates and Tools lists turn from bottom to top */
+.tgw{overflow:hidden;position:relative;scrollbar-width:none;overscroll-behavior:contain}
+.tgw::-webkit-scrollbar{display:none}
+.tgw:focus-visible{outline:3px solid var(--leaf,#3fa863);outline-offset:2px}
+.tgw-ctl{display:flex;gap:6px;justify-content:flex-end;padding-top:12px}
+.tgw-ctl button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line,#b6cdbb);border-radius:50%;background:#fff;color:var(--ink,#0f3d2e);font:600 15px 'IBM Plex Mono',monospace;line-height:1;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.tgw-ctl button:hover{background:var(--ink,#0f3d2e);color:#fff;transform:scale(1.08)}
+.tgw-ctl .tgw-pp{font-size:10px}

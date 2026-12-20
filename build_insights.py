@@ -41,7 +41,7 @@ def feed_item(it, dup):
             f'<span><small>{nice(it["date"])} &middot; {E(it["tag"])}</small><b>{E(it["title"])}</b></span></a>')
 
 feed = "".join(feed_item(it, False) for it in items) + "".join(feed_item(it, True) for it in items)
-block = ('<!--INS:START-->\n    <aside class="hh-ins" aria-label="Insights">'
+block = ('<!--INS:START-->\n    <aside class="hh-ins" aria-label="Insights"><div class="hh-ins-head"><b>Latest news</b><a href="insights.html">All news &rarr;</a></div>'
          f'<div class="hh-ins-list">{feed}</div></aside>\n    <!--INS:END-->')
 idx = root / "index.html"
 s = idx.read_text(encoding="utf-8")
