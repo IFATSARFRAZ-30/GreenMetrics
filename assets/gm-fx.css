@@ -486,3 +486,6 @@ html body.tools-list .hh-img img{object-fit:contain;object-position:50% 50%}
 .hh-ins-head a:hover{text-decoration:underline}
 .hh-ins-list{top:44px !important}
 @media(max-width:900px){.hh-ins{margin-top:14px;border:1px solid var(--line,#b6cdbb);border-top:3px solid var(--leaf,#3fa863)}}
+
+html body.contact-page .pg-banner{text-align:center}
+html body.contact-page .pg-banner h1,html body.contact-page .pg-banner p{margin-left:auto !important;margin-right:auto !important;max-width:none !important;text-align:center}

@@ -10,7 +10,7 @@
     var ctl = d.createElement('div'); ctl.className = 'tgw-ctl';
     ctl.innerHTML = '<button type="button" class="tgw-up" aria-label="Previous">&uarr;</button><button type="button" class="tgw-pp" aria-label="Pause" aria-pressed="false">&#10074;&#10074;</button><button type="button" class="tgw-dn" aria-label="Next">&darr;</button>';
     view.parentNode.insertBefore(ctl, view.nextSibling);
-    var held = rm, hov = false, foc = false, vis = true, last = null, setH = 0, gap = 14;
+    var pend = 0, held = rm, hov = false, foc = false, vis = true, last = null, setH = 0, gap = 14;
     function build() {
       [].slice.call(list.querySelectorAll('.tgw-clone')).forEach(function (c) { c.remove(); });
       gap = parseFloat(getComputedStyle(list).rowGap || 14) || 14;
@@ -28,10 +28,11 @@
     function wrap() { if (view.scrollTop >= setH * 2) view.scrollTop -= setH; else if (view.scrollTop <= 0) view.scrollTop += setH; }
     function tick(t) {
       if (last === null) last = t; var dt = Math.min(64, t - last); last = t;
-      if (!held && !hov && !foc && vis && !d.hidden) { view.scrollTop += 30 * dt / 1000; wrap(); }
+      if (pend) { var st = Math.abs(pend) < 1.5 ? pend : pend * (rm ? 1 : .14); view.scrollTop += st; pend -= st; wrap(); }
+      else if (!held && !hov && !foc && vis && !d.hidden) { view.scrollTop += 30 * dt / 1000; wrap(); }
       requestAnimationFrame(tick);
     }
-    function nudge(dir) { view.scrollBy({ top: dir * (items[0].offsetHeight + gap), behavior: rm ? 'auto' : 'smooth' }); setTimeout(wrap, 700); }
+    function nudge(dir) { pend += dir * (items[0].offsetHeight + gap); }
     view.addEventListener('mouseenter', function () { hov = true; }); view.addEventListener('mouseleave', function () { hov = false; });
     view.addEventListener('focusin', function () { foc = true; }); view.addEventListener('focusout', function () { foc = false; });
     view.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp') { nudge(-1); e.preventDefault(); } if (e.key === 'ArrowDown') { nudge(1); e.preventDefault(); } });
