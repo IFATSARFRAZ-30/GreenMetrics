@@ -1,10 +1,9 @@
 /* Articles page: compact videos strip, slides right to left and loops. Edit VIDEOS to change titles or add videos. */
 (function () {
   var VIDEOS = [
-    { id: 'cpP-AxrhGnA', label: 'Latest video' },
-    { id: 'SVetNKQB8DA', label: 'Video 02', start: 2 },
-    { id: 'urWagJhYK3c', label: 'Video 03' },
-    { id: '6SmeDbgeSOs', label: 'Video 04', start: 2 }
+    { id: 'SVetNKQB8DA', start: 2 },
+    { id: 'urWagJhYK3c' },
+    { id: '6SmeDbgeSOs', start: 2 }
   ];
   var CHANNEL = 'https://www.youtube.com/@GreenMetrics100';
   var d = document, root = d.getElementById('videos'); if (!root) return;
@@ -16,10 +15,20 @@
   var marq = root.querySelector('.vs-marq'), track = root.querySelector('.vs-track');
   VIDEOS.forEach(function (v) {
     var c = d.createElement('div'); c.className = 'vs-card';
-    c.innerHTML = '<div class="vs-vid"><button type="button" class="vs-play" data-yt="' + v.id + '"' + (v.start ? ' data-start="' + v.start + '"' : '') + ' aria-label="Play ' + v.label + '"><img alt="" loading="lazy" draggable="false" src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p class="vs-cap">' + v.label + '</p>';
+    c.innerHTML = '<div class="vs-vid"><button type="button" class="vs-play" data-yt="' + v.id + '"' + (v.start ? ' data-start="' + v.start + '"' : '') + ' aria-label="Play video"><img alt="" loading="lazy" draggable="false" src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><p class="vs-cap" data-yt="' + v.id + '">Watch on YouTube</p>';
     var im = c.querySelector('img'); im.onerror = function () { im.style.display = 'none'; };
     track.appendChild(c);
   });
+  /* real titles come straight from YouTube when the page loads */
+  var titles = {};
+  function applyTitles() { [].slice.call(root.querySelectorAll('.vs-cap')).forEach(function (c) { var t = titles[c.getAttribute('data-yt')]; if (t) { c.textContent = t; c.title = t; } }); }
+  function loadTitle(v) {
+    var u = encodeURIComponent('https://www.youtube.com/watch?v=' + v.id);
+    function done(j) { if (j && j.title) { titles[v.id] = j.title; applyTitles(); try { sessionStorage.setItem('gmyt_' + v.id, j.title); } catch (e) {} return true; } return false; }
+    try { var c = sessionStorage.getItem('gmyt_' + v.id); if (c) { titles[v.id] = c; applyTitles(); return; } } catch (e) {}
+    fetch('https://www.youtube.com/oembed?format=json&url=' + u).then(function (r) { return r.json(); }).then(function (j) { if (!done(j)) throw 0; })
+      .catch(function () { return fetch('https://noembed.com/embed?url=' + u).then(function (r) { return r.json(); }).then(done); }).catch(function () {});
+  }
   var originals = [].slice.call(track.children), setW = 0, last = null, held = rm, hov = false, foc = false, vis = true, playing = false, drag = null;
   function wrap() { if (marq.scrollLeft >= setW * 2) marq.scrollLeft -= setW; else if (marq.scrollLeft <= 0) marq.scrollLeft += setW; }
   function build() {
@@ -30,7 +39,7 @@
       var cl = o.cloneNode(true); cl.classList.add('vs-clone'); cl.setAttribute('aria-hidden', 'true');
       [].slice.call(cl.querySelectorAll('button,a')).forEach(function (x) { x.tabIndex = -1; }); track.appendChild(cl);
     });
-    marq.scrollLeft = setW;
+    marq.scrollLeft = setW; applyTitles();
   }
   function tick(t) {
     if (last === null) last = t; var dt = Math.min(64, t - last); last = t;
@@ -59,6 +68,7 @@
   pp.addEventListener('click', function () { held = !held; playing = false; pp.textContent = held ? '\u25B6' : '\u275A\u275A'; pp.setAttribute('aria-pressed', held ? 'true' : 'false'); pp.setAttribute('aria-label', held ? 'Play' : 'Pause'); });
   root.querySelector('.vs-prev').addEventListener('click', function () { nudge(-1); });
   root.querySelector('.vs-next').addEventListener('click', function () { nudge(1); });
+  VIDEOS.forEach(loadTitle);
   var done = false; function start() { if (done) return; done = true; build(); requestAnimationFrame(tick); }
   if (d.readyState === 'complete') start(); else addEventListener('load', start);
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });

@@ -49,7 +49,7 @@
       slides.forEach(function (s, j) { s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); s.tabIndex = j === i ? 0 : -1; });
       dots.forEach(function (b, j) { b.classList.toggle('on', j === i); });
     }
-    var pl = player(root, function () { go(i + 1); }, 5500, $('.gx-pp', root));
+    var pl = player(root, function () { go(i + 1); }, 3000, $('.gx-pp', root));
     $('.gx-prev', root).addEventListener('click', function () { go(i - 1); pl.restart(); });
     $('.gx-next', root).addEventListener('click', function () { go(i + 1); pl.restart(); });
     root.addEventListener('keydown', function (e) {
@@ -81,7 +81,7 @@
       dots.forEach(function (b, j) { b.classList.toggle('on', j === cur); });
       cnt.textContent = pad(cur + 1) + ' / ' + pad(n);
     }
-    var pl = player(root, function () { go(idx + 1); }, 5000, $('.gx-pp', root));
+    var pl = player(root, function () { go(idx + 1); }, 3000, $('.gx-pp', root));
     $('.gx-prev', root).addEventListener('click', function () { go(idx - 1); pl.restart(); });
     $('.gx-next', root).addEventListener('click', function () { go(idx + 1); pl.restart(); });
     root.addEventListener('keydown', function (e) {
@@ -155,7 +155,24 @@
   function init() {
     var s = $('#gxSq'); if (s) square(s);
     var dr = $('#gxDoor'); if (dr) flow(dr);
-    var m = $('#gxMarq'); if (m) marquee(m);
+    var m = $('#gxMarq'); if (m) { marquee(m); ytTitles(m); }
+  }
+  /* show each video's real title (fetched from YouTube) under its thumbnail */
+  function ytTitles(root) {
+    var ids = []; $$('.gx-vplay[data-yt]', root).forEach(function (b) { if (ids.indexOf(b.dataset.yt) < 0) ids.push(b.dataset.yt); });
+    var titles = {};
+    function apply() {
+      $$('.gx-vcap a', root).forEach(function (a) { var m = /[?&]v=([^&]+)/.exec(a.getAttribute('href') || ''); if (m && titles[m[1]]) { a.textContent = titles[m[1]]; a.title = titles[m[1]]; } });
+    }
+    ids.forEach(function (id) {
+      var cached = null; try { cached = sessionStorage.getItem('gmyt_' + id); } catch (e) {}
+      if (cached) { titles[id] = cached; return; }
+      var u = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+      function ok(j) { if (j && j.title) { titles[id] = j.title; try { sessionStorage.setItem('gmyt_' + id, j.title); } catch (e) {} apply(); return true; } return false; }
+      fetch('https://www.youtube.com/oembed?format=json&url=' + u).then(function (r) { return r.json(); }).then(function (j) { if (!ok(j)) throw 0; })
+        .catch(function () { return fetch('https://noembed.com/embed?url=' + u).then(function (r) { return r.json(); }).then(ok); }).catch(function () {});
+    });
+    apply(); setTimeout(apply, 2000); setTimeout(apply, 4500);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();

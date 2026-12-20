@@ -52,7 +52,7 @@
     var slides = $$('.hh-slide', car), n = slides.length; if (!n) return;
     var dotsBox = $('.hh-dots', car), tabs = $$('.hh-tabs button', car);
     var count = $('.hh-count', car), pp = $('.hh-pp', car);
-    var i = 0, DUR = 5800, dots = [];
+    var i = 0, DUR = 3000, dots = [];
     car.style.setProperty('--dur', DUR + 'ms');
 
     slides.forEach(function (s, k) {
