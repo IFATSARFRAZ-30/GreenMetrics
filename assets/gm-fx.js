@@ -10,7 +10,15 @@
   function $$(s, r) { return [].slice.call((r || d).querySelectorAll(s)); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+  /* logo and tagline above the menu on every page (some pages add it themselves) */
+  function mast() {
+    var sheet = $('.sheet'); if (!sheet || sheet.querySelector('.mast')) return;
+    var first = $('nav.tabs a'), m = d.createElement('div'); m.className = 'mast';
+    m.innerHTML = '<a class="brand" href="' + (first ? first.getAttribute('href') : 'index.html') + '">GreenMetrics</a><p>Understand. Measure. Report. Improve.</p>';
+    sheet.insertBefore(m, sheet.firstChild);
+  }
   function init() {
+    try { mast(); } catch (e) {}
     try { killTicker(); } catch (e) {}
     try { navIndicator(); } catch (e) {}
     try { $$('.hh-car').forEach(initCar); } catch (e) {}
