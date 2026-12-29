@@ -717,7 +717,7 @@ html body.rd td textarea{min-height:64px}
       L.push(String.fromCharCode(65+ai)+'. '+r.a.name+' ('+r.sum+'/'+r.max+')');
       r.a.q.forEach(function(t,qi){L.push('  '+(qi+1)+') '+lab[r.ans[qi]]+' - '+t.replace(/’/g,"'"));});
     });
-    document.getElementById('qsMail').href='mailto:ifat.sarfraz@gmail.com?subject='+encodeURIComponent('IFRS S1/S2 QuickScan'+(company?': '+company:''))+'&body='+encodeURIComponent(L.join('\n'));
+    document.getElementById('qsMail').href='mailto:info@greenmetricsglobal.com?subject='+encodeURIComponent('IFRS S1/S2 QuickScan'+(company?': '+company:''))+'&body='+encodeURIComponent(L.join('\n'));
     res.hidden=false;
     res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   });
