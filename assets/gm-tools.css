@@ -50,8 +50,8 @@
 @media(max-width:520px){.tg-item{grid-template-columns:96px minmax(0,1fr);gap:12px}.tg-item h3{font-size:17px}}
 
 /* wheel: Templates and Tools lists turn from bottom to top */
-.tgw{overflow:hidden;position:relative;scrollbar-width:none;overscroll-behavior:contain}
-.tgw::-webkit-scrollbar{display:none}
+.tgw{overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--leaf,#3fa863) transparent;overscroll-behavior:contain}
+.tgw::-webkit-scrollbar{width:6px}.tgw::-webkit-scrollbar-thumb{background:var(--leaf,#3fa863);border-radius:3px}
 .tgw:focus-visible{outline:3px solid var(--leaf,#3fa863);outline-offset:2px}
 .tgw-ctl{display:flex;gap:6px;justify-content:flex-end;padding-top:12px}
 .tgw-ctl button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line,#b6cdbb);border-radius:50%;background:#fff;color:var(--ink,#0f3d2e);font:600 15px 'IBM Plex Mono',monospace;line-height:1;cursor:pointer;transition:background .2s,color .2s,transform .2s}

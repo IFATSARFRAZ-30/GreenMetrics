@@ -465,8 +465,8 @@ html body.tools-list .hh-img img{object-fit:contain;object-position:50% 50%}
 @media(max-width:700px){
   html body.insights-page .hh-car{min-height:330px}
   html body.insights-page .hh-copy{padding:18px 20px 70px}
-  html body.tools-list .hh-car{min-height:0}
-  html body.tools-list .hh-slide{position:relative;grid-template-rows:150px auto}
+  html body.tools-list .hh-car{min-height:0;height:auto}
+  html body.tools-list .hh-slide{position:relative;grid-template-rows:auto auto}
   html body.tools-list .hh-copy{padding:18px 20px 22px}
 }
 
@@ -489,3 +489,11 @@ html body.tools-list .hh-img img{object-fit:contain;object-position:50% 50%}
 
 html body.contact-page .pg-banner{text-align:center}
 html body.contact-page .pg-banner h1,html body.contact-page .pg-banner p{margin-left:auto !important;margin-right:auto !important;max-width:none !important;text-align:center}
+
+/* ---- phone: single-banner pages (Services etc.): stack image over text and keep text clear of the arrows ---- */
+@media(max-width:900px){
+  html body:not(.tools-list):not(.insights-page) .hh.hh-solo .hh-car{min-height:440px}
+  html body:not(.tools-list):not(.insights-page) .hh.hh-solo .hh-slide{grid-template-columns:1fr;grid-template-rows:150px 1fr}
+  html body:not(.tools-list):not(.insights-page) .hh.hh-solo .hh-copy{padding:18px 20px 88px;justify-content:flex-start}
+  html body:not(.tools-list):not(.insights-page) .hh.hh-solo .hh-copy small{display:block;overflow:visible;-webkit-line-clamp:unset}
+}
